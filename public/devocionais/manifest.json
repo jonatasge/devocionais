@@ -221,9 +221,9 @@
     {
       "day": 32,
       "htmlPath": "/devocionais/html/dia-032.html",
-      "audioPath": null,
+      "audioPath": "/devocionais/audio/dia-032.mp3",
       "htmlFileName": "dia-32.html",
-      "audioFileName": null
+      "audioFileName": "Dia-32 Audio Devocional.mp3"
     },
     {
       "day": 33,
@@ -284,9 +284,9 @@
     {
       "day": 41,
       "htmlPath": "/devocionais/html/dia-041.html",
-      "audioPath": null,
+      "audioPath": "/devocionais/audio/dia-041.mp3",
       "htmlFileName": "dia-41.html",
-      "audioFileName": null
+      "audioFileName": "Dia-41 Audio Devocional.mp3"
     },
     {
       "day": 42,
