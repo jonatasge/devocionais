@@ -1,5 +1,9 @@
 import type { DayStatus, DevotionalDay } from '../types/devotional'
-import { getDayStatus, hasAnyContent } from '../utils/devotionals'
+import {
+  getDayStatus,
+  hasAnyContent,
+  resolveAssetPath,
+} from '../utils/devotionals'
 import styles from './DayViewer.module.css'
 
 interface DayViewerProps {
@@ -85,7 +89,7 @@ export function DayViewer({ day, totalDays, onSelectDay }: DayViewerProps) {
                   className={styles.audioPlayer}
                   controls
                   preload="metadata"
-                  src={day.audioPath}
+                  src={resolveAssetPath(day.audioPath)}
                 >
                   Seu navegador não suporta a reprodução de áudio.
                 </audio>
@@ -98,7 +102,7 @@ export function DayViewer({ day, totalDays, onSelectDay }: DayViewerProps) {
                   <h3 className={styles.sectionTitle}>Devocional (HTML)</h3>
                   <a
                     className={styles.openLink}
-                    href={day.htmlPath}
+                    href={resolveAssetPath(day.htmlPath)}
                     target="_blank"
                     rel="noreferrer"
                   >
@@ -109,7 +113,7 @@ export function DayViewer({ day, totalDays, onSelectDay }: DayViewerProps) {
                   key={day.htmlPath}
                   className={styles.iframe}
                   title={`Devocional Dia ${day.day}`}
-                  src={day.htmlPath}
+                  src={resolveAssetPath(day.htmlPath)}
                 />
               </section>
             ) : (

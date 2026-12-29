@@ -75,6 +75,13 @@ export function filterDevotionalDays(
   })
 }
 
+export function resolveAssetPath(assetPath: string): string {
+  const base = import.meta.env.BASE_URL || '/'
+  const cleanBase = base.endsWith('/') ? base : `${base}/`
+  const cleanPath = assetPath.startsWith('/') ? assetPath.slice(1) : assetPath
+  return `${cleanBase}${cleanPath}`
+}
+
 export function computeStats(days: DevotionalDay[]): DevotionalStats {
   let withHtml = 0
   let withAudio = 0

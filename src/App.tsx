@@ -11,6 +11,7 @@ import {
   buildDaysList,
   computeStats,
   filterDevotionalDays,
+  resolveAssetPath,
 } from './utils/devotionals'
 
 const DEFAULT_TOTAL_DAYS = 148
@@ -35,7 +36,7 @@ export function App({ initialManifest }: AppProps) {
 
     let cancelled = false
 
-    fetch('/devocionais/manifest.json')
+    fetch(resolveAssetPath('/devocionais/manifest.json'))
       .then((res) => {
         if (!res.ok) {
           throw new Error(`Failed to load manifest: ${res.status}`)
