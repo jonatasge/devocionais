@@ -368,9 +368,9 @@
     {
       "day": 53,
       "htmlPath": "/devocionais/html/dia-053.html",
-      "audioPath": null,
+      "audioPath": "/devocionais/audio/dia-053.mp3",
       "htmlFileName": "dia-53.html",
-      "audioFileName": null
+      "audioFileName": "Dia-53 Audio Devocional.mp3"
     },
     {
       "day": 54,
