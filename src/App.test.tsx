@@ -1,0 +1,106 @@
+import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { describe, expect, it } from 'vitest'
+import { App } from './App'
+import type { DevotionalManifest } from './types/devotional'
+
+const mockManifest: DevotionalManifest = {
+  totalDays: 5,
+  days: [
+    {
+      day: 1,
+      htmlPath: '/devocionais/html/dia-001.html',
+      audioPath: null,
+      htmlFileName: 'dia-01.html',
+      audioFileName: null,
+    },
+    {
+      day: 2,
+      htmlPath: null,
+      audioPath: null,
+      htmlFileName: null,
+      audioFileName: null,
+    },
+    {
+      day: 3,
+      htmlPath: '/devocionais/html/dia-003.html',
+      audioPath: '/devocionais/audio/dia-003.mp3',
+      htmlFileName: 'dia-03.html',
+      audioFileName: 'dia-03.mp3',
+    },
+    {
+      day: 4,
+      htmlPath: null,
+      audioPath: '/devocionais/audio/dia-004.mp3',
+      htmlFileName: null,
+      audioFileName: 'dia-04.mp3',
+    },
+  ],
+}
+
+describe('App', () => {
+  it('lists all days including missing ones and shows empty state for missing days', async () => {
+    const user = userEvent.setup()
+    render(<App initialManifest={mockManifest} />)
+
+    expect(screen.getByRole('button', { name: /Dia 1\b/i })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /Dia 2.*Sem arquivos/i })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /Dia 5.*Sem arquivos/i })).toBeInTheDocument()
+
+    // Day 1 is selected initially (HTML only)
+    expect(screen.getByTitle('Devocional Dia 1')).toBeInTheDocument()
+
+    // Select missing Day 2
+    await user.click(screen.getByRole('button', { name: /Dia 2/i }))
+    expect(screen.getByRole('heading', { name: 'Dia 2' })).toBeInTheDocument()
+    expect(
+      screen.getByText('Nenhum arquivo disponível para o Dia 2'),
+    ).toBeInTheDocument()
+    expect(screen.queryByTitle(/Devocional Dia 2/i)).not.toBeInTheDocument()
+  })
+
+  it('renders both audio and HTML when a day has both files', async () => {
+    const user = userEvent.setup()
+    render(<App initialManifest={mockManifest} />)
+
+    await user.click(screen.getByRole('button', { name: /Dia 3/i }))
+
+    expect(screen.getByRole('heading', { name: 'Dia 3' })).toBeInTheDocument()
+    expect(screen.getByTitle('Devocional Dia 3')).toHaveAttribute(
+      'src',
+      '/devocionais/html/dia-003.html',
+    )
+    const audio = document.querySelector('audio')
+    expect(audio).toHaveAttribute('src', '/devocionais/audio/dia-003.mp3')
+  })
+
+  it('renders audio and missing-HTML notice when a day has audio only', async () => {
+    const user = userEvent.setup()
+    render(<App initialManifest={mockManifest} />)
+
+    await user.click(screen.getByRole('button', { name: /Dia 4/i }))
+
+    expect(
+      screen.getByText('Texto HTML não disponível para o Dia 4'),
+    ).toBeInTheDocument()
+    const audio = document.querySelector('audio')
+    expect(audio).toHaveAttribute('src', '/devocionais/audio/dia-004.mp3')
+  })
+
+  it('filters by missing days and navigates with Anterior/Próximo buttons', async () => {
+    const user = userEvent.setup()
+    render(<App initialManifest={mockManifest} />)
+
+    const prevButton = screen.getByRole('button', { name: 'Anterior' })
+    const nextButton = screen.getByRole('button', { name: 'Próximo' })
+
+    expect(prevButton).toBeDisabled()
+    await user.click(nextButton)
+    expect(screen.getByRole('heading', { name: 'Dia 2' })).toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: 'Faltantes' }))
+    expect(screen.queryByRole('button', { name: /Dia 1\b/i })).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /Dia 2/i })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /Dia 5/i })).toBeInTheDocument()
+  })
+})
