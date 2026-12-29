@@ -103,4 +103,22 @@ describe('App', () => {
     expect(screen.getByRole('button', { name: /Dia 2/i })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: /Dia 5/i })).toBeInTheDocument()
   })
+
+  it('toggles mobile drawer and closes it when selecting a day', async () => {
+    const user = userEvent.setup()
+    render(<App initialManifest={mockManifest} />)
+
+    const toggleButton = screen.getByRole('button', {
+      name: 'Abrir lista de dias',
+      hidden: true,
+    })
+    expect(toggleButton).toHaveAttribute('aria-expanded', 'false')
+
+    await user.click(toggleButton)
+    expect(toggleButton).toHaveAttribute('aria-expanded', 'true')
+    expect(screen.getByLabelText('Fechar lista de dias')).toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: /Dia 3/i }))
+    expect(toggleButton).toHaveAttribute('aria-expanded', 'false')
+  })
 })

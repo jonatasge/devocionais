@@ -28,6 +28,7 @@ export function App({ initialManifest }: AppProps) {
   const [selectedDayNumber, setSelectedDayNumber] = useState<number>(1)
   const [filter, setFilter] = useState<DevotionalFilter>('all')
   const [search, setSearch] = useState<string>('')
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState<boolean>(false)
 
   useEffect(() => {
     if (initialManifest) return
@@ -67,22 +68,51 @@ export function App({ initialManifest }: AppProps) {
     [days, selectedDayNumber],
   )
 
+  const handleSelectDay = (day: number) => {
+    setSelectedDayNumber(day)
+    setIsMobileMenuOpen(false)
+  }
+
   return (
     <div className={styles.layout}>
+      <div className={styles.mobileTopBar}>
+        <button
+          type="button"
+          className={styles.menuButton}
+          aria-label="Abrir lista de dias"
+          aria-expanded={isMobileMenuOpen}
+          onClick={() => setIsMobileMenuOpen((prev) => !prev)}
+        >
+          ☰ Dias (Dia {selectedDay.day})
+        </button>
+        <span className={styles.mobileTitle}>Central de Devocionais</span>
+      </div>
+
+      {isMobileMenuOpen && (
+        <button
+          type="button"
+          className={styles.backdrop}
+          aria-label="Fechar fundo do menu"
+          onClick={() => setIsMobileMenuOpen(false)}
+        />
+      )}
+
       <Sidebar
         days={filteredDays}
         selectedDay={selectedDay.day}
         filter={filter}
         search={search}
         stats={stats}
-        onSelectDay={setSelectedDayNumber}
+        isOpen={isMobileMenuOpen}
+        onClose={() => setIsMobileMenuOpen(false)}
+        onSelectDay={handleSelectDay}
         onFilterChange={setFilter}
         onSearchChange={setSearch}
       />
       <DayViewer
         day={selectedDay}
         totalDays={days.length}
-        onSelectDay={setSelectedDayNumber}
+        onSelectDay={handleSelectDay}
       />
     </div>
   )

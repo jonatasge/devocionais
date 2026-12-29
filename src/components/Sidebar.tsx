@@ -12,6 +12,8 @@ interface SidebarProps {
   filter: DevotionalFilter
   search: string
   stats: DevotionalStats
+  isOpen?: boolean
+  onClose?: () => void
   onSelectDay: (day: number) => void
   onFilterChange: (filter: DevotionalFilter) => void
   onSearchChange: (search: string) => void
@@ -31,14 +33,31 @@ export function Sidebar({
   filter,
   search,
   stats,
+  isOpen = false,
+  onClose,
   onSelectDay,
   onFilterChange,
   onSearchChange,
 }: SidebarProps) {
   return (
-    <aside className={styles.sidebar} aria-label="Lista de devocionais">
+    <aside
+      className={`${styles.sidebar} ${isOpen ? styles.sidebarOpen : ''}`}
+      aria-label="Lista de devocionais"
+    >
       <div className={styles.header}>
-        <h1 className={styles.title}>Central de Devocionais</h1>
+        <div className={styles.headerTop}>
+          <h1 className={styles.title}>Central de Devocionais</h1>
+          {onClose && (
+            <button
+              type="button"
+              className={styles.closeButton}
+              aria-label="Fechar lista de dias"
+              onClick={onClose}
+            >
+              ✕
+            </button>
+          )}
+        </div>
         <p className={styles.subtitle}>
           {stats.total} dias cadastrados
         </p>
