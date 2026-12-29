@@ -22,3 +22,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Downloaded devotional media (regenerate public/devocionais via npm run sync-files)
+raw-files/
+public/devocionais/html/
+public/devocionais/audio/
