@@ -14,7 +14,7 @@ const MIN_TOTAL_DAYS = 148
 const AUDIO_EXTENSIONS = ['.mp3.mpeg', '.mp3', '.mpeg', '.m4a', '.ogg', '.wav']
 
 function extractDayNumber(fileName) {
-  const match = fileName.match(/dia[\s_-]*0*(\d+)/i)
+  const match = fileName.match(/(?:dia|day)[\s_-]*0*(\d+)/i)
   if (!match) return null
   const num = Number.parseInt(match[1], 10)
   return Number.isFinite(num) && num > 0 ? num : null
