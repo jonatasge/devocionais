@@ -32,9 +32,6 @@ export function DayViewer({ day }: DayViewerProps) {
                 className={styles.audioCard}
                 aria-label="Áudio do devocional"
               >
-                <div className={styles.sectionHeader}>
-                  <h3 className={styles.sectionTitle}>Áudio Devocional</h3>
-                </div>
                 <audio
                   key={day.audioPath}
                   className={styles.audioPlayer}
