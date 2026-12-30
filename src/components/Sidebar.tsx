@@ -237,12 +237,12 @@ export function Sidebar({
                         onClick={() => onSelectDay(item.day)}
                       >
                         <span className={styles.cellDay}>
-                          {item.day}
                           {isCompleted && (
                             <span className={styles.cellCheck} aria-hidden="true">
                               ✓
                             </span>
                           )}
+                          {item.day}
                         </span>
                         <span className={styles.cellDate}>{dateLabel}</span>
                         <span className={styles.cellDots}>
