@@ -106,9 +106,9 @@
 
 .todayButton {
   padding: 6px 12px;
-  border: 1px solid #0f172a;
+  border: 1px solid #16a34a;
   border-radius: 8px;
-  background: #0f172a;
+  background: #16a34a;
   color: #ffffff;
   font-size: 0.78rem;
   font-weight: 600;
@@ -117,7 +117,8 @@
 }
 
 .todayButton:hover {
-  background: #1e293b;
+  background: #15803d;
+  border-color: #15803d;
 }
 
 .viewButton {
