@@ -82,20 +82,6 @@ export function Sidebar({
         <p className={styles.subtitle}>
           {stats.total} dias cadastrados · {completedDays.size} concluídos
         </p>
-        <div className={styles.statsGrid}>
-          <div className={styles.statCard}>
-            <span className={styles.statValue}>{stats.withHtml}</span>
-            <span className={styles.statLabel}>Textos</span>
-          </div>
-          <div className={styles.statCard}>
-            <span className={styles.statValue}>{stats.withAudio}</span>
-            <span className={styles.statLabel}>Áudios</span>
-          </div>
-          <div className={styles.statCard}>
-            <span className={styles.statValue}>{stats.missing}</span>
-            <span className={styles.statLabel}>Faltantes</span>
-          </div>
-        </div>
       </div>
 
       <div className={styles.controls}>
