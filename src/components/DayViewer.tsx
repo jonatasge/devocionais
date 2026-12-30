@@ -11,7 +11,7 @@ interface DayViewerProps {
   day: DevotionalDay
   totalDays: number
   isMenuOpen: boolean
-  onOpenMenu: () => void
+  onToggleMenu: () => void
   onSelectDay: (day: number) => void
 }
 
@@ -33,7 +33,7 @@ export function DayViewer({
   day,
   totalDays,
   isMenuOpen,
-  onOpenMenu,
+  onToggleMenu,
   onSelectDay,
 }: DayViewerProps) {
   const status = getDayStatus(day)
@@ -43,17 +43,46 @@ export function DayViewer({
     <main className={styles.viewer}>
       <header className={styles.header}>
         <div className={styles.headerInfo}>
-          {!isMenuOpen && (
-            <button
-              type="button"
-              className={styles.menuButton}
-              aria-label="Abrir menu"
-              aria-expanded={false}
-              onClick={onOpenMenu}
-            >
-              ☰ Menu
-            </button>
-          )}
+          <button
+            type="button"
+            className={styles.menuButton}
+            aria-label={isMenuOpen ? 'Recolher menu' : 'Abrir menu'}
+            aria-expanded={isMenuOpen}
+            onClick={onToggleMenu}
+          >
+            {isMenuOpen ? (
+              <svg
+                aria-hidden="true"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M18 6L6 18" />
+                <path d="M6 6l12 12" />
+              </svg>
+            ) : (
+              <svg
+                aria-hidden="true"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <line x1="3" y1="6" x2="21" y2="6" />
+                <line x1="3" y1="12" x2="21" y2="12" />
+                <line x1="3" y1="18" x2="21" y2="18" />
+              </svg>
+            )}
+          </button>
           <h2 className={styles.dayHeading}>
             Dia {day.day}{' '}
             <span className={styles.dayDate}>({formatDayDate(day.day)})</span>

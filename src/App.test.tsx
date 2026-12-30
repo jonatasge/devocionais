@@ -118,11 +118,9 @@ describe('App', () => {
     ).toBeInTheDocument()
 
     const closeButton = screen.getByRole('button', {
-      name: 'Fechar lista de dias',
+      name: 'Recolher menu',
     })
-    expect(
-      screen.queryByRole('button', { name: 'Abrir menu' }),
-    ).not.toBeInTheDocument()
+    expect(closeButton).toHaveAttribute('aria-expanded', 'true')
 
     await user.click(closeButton)
 
@@ -131,11 +129,8 @@ describe('App', () => {
 
     await user.click(openButton)
     expect(
-      screen.queryByRole('button', { name: 'Abrir menu' }),
-    ).not.toBeInTheDocument()
-    expect(
-      screen.getByRole('button', { name: 'Fechar lista de dias' }),
-    ).toBeInTheDocument()
+      screen.getByRole('button', { name: 'Recolher menu' }),
+    ).toHaveAttribute('aria-expanded', 'true')
   })
 
   it('displays weekly calendar with Tue-Mon dates and week audio chips', async () => {

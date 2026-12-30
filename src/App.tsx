@@ -130,7 +130,6 @@ export function App({ initialManifest }: AppProps) {
         search={search}
         stats={stats}
         isOpen={isMenuOpen}
-        onClose={() => setIsMenuOpen(false)}
         onSelectDay={handleSelectDay}
         onFilterChange={setFilter}
         onSearchChange={setSearch}
@@ -140,7 +139,7 @@ export function App({ initialManifest }: AppProps) {
         day={selectedDay}
         totalDays={days.length}
         isMenuOpen={isMenuOpen}
-        onOpenMenu={() => setIsMenuOpen(true)}
+        onToggleMenu={() => setIsMenuOpen((prev) => !prev)}
         onSelectDay={handleSelectDay}
       />
     </div>
