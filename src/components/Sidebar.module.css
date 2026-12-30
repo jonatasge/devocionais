@@ -236,9 +236,19 @@
 }
 
 .dayTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   font-size: 0.9rem;
   font-weight: 600;
   color: #0f172a;
+}
+
+.listCheck {
+  display: inline-flex;
+  align-items: center;
+  color: #16a34a;
+  flex-shrink: 0;
 }
 
 .badges {
@@ -417,9 +427,9 @@
 }
 
 .cellCheck {
+  display: inline-flex;
+  align-items: center;
   color: #16a34a;
-  font-size: 0.65rem;
-  font-weight: 800;
 }
 
 .cellDate {

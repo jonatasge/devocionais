@@ -12,6 +12,7 @@ import {
   getTodayDevotionalDay,
   groupDaysByWeek,
 } from '../utils/devotionals'
+import { CheckIcon } from './CheckIcon'
 import styles from './Sidebar.module.css'
 
 interface SidebarProps {
@@ -239,7 +240,7 @@ export function Sidebar({
                         <span className={styles.cellDay}>
                           {isCompleted && (
                             <span className={styles.cellCheck} aria-hidden="true">
-                              ✓
+                              <CheckIcon size={11} />
                             </span>
                           )}
                           {item.day}
@@ -280,16 +281,14 @@ export function Sidebar({
                   onClick={() => onSelectDay(item.day)}
                 >
                   <span className={styles.dayTitle}>
+                    {isCompleted && (
+                      <span className={styles.listCheck} aria-label="Concluído">
+                        <CheckIcon size={14} />
+                      </span>
+                    )}
                     Dia {item.day} ({formatDayDate(item.day)})
                   </span>
                   <span className={styles.badges}>
-                    {isCompleted && (
-                      <span
-                        className={`${styles.badge} ${styles.badgeCompleted}`}
-                      >
-                        ✓
-                      </span>
-                    )}
                     {item.htmlPath && (
                       <span className={`${styles.badge} ${styles.badgeHtml}`}>
                         HTML

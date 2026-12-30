@@ -1,5 +1,6 @@
 import type { DayStatus, DevotionalDay } from '../types/devotional'
 import { formatDayDate, getDayStatus } from '../utils/devotionals'
+import { CheckIcon } from './CheckIcon'
 import styles from './Header.module.css'
 
 interface HeaderProps {
@@ -120,19 +121,7 @@ export function Header({
           aria-pressed={isCompleted}
           onClick={onToggleCompleted}
         >
-          <svg
-            aria-hidden="true"
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <polyline points="20 6 9 17 4 12" />
-          </svg>
+          <CheckIcon size={16} />
           <span className={styles.buttonLabel}>
             {isCompleted ? 'Concluído' : 'Marcar concluído'}
           </span>
