@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it } from 'vitest'
 import { App } from './App'
 import type { DevotionalManifest } from './types/devotional'
 
@@ -39,6 +39,9 @@ const mockManifest: DevotionalManifest = {
 }
 
 describe('App', () => {
+  beforeEach(() => {
+    window.location.hash = ''
+  })
   it('lists all days including missing ones and shows empty state for missing days', async () => {
     const user = userEvent.setup()
     render(<App initialManifest={mockManifest} />)
@@ -156,6 +159,20 @@ describe('App', () => {
     await user.click(screen.getByRole('button', { name: 'Lista' }))
     expect(
       screen.getByRole('button', { name: /Dia 1 \(04\/08\)/i }),
+    ).toBeInTheDocument()
+  })
+
+  it('loads day from URL hash and updates hash on navigation', async () => {
+    window.location.hash = '#/dia/3'
+    const user = userEvent.setup()
+    render(<App initialManifest={mockManifest} />)
+
+    expect(screen.getByTitle('Devocional Dia 3')).toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: 'Próximo' }))
+    expect(window.location.hash).toBe('#/dia/4')
+    expect(
+      screen.getByText('Texto HTML não disponível para o Dia 4'),
     ).toBeInTheDocument()
   })
 })

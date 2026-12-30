@@ -13,8 +13,9 @@ import {
   filterDevotionalDays,
   resolveAssetPath,
 } from './utils/devotionals'
+import { buildDayHash, parseDayFromHash } from './utils/routing'
 
-const DEFAULT_TOTAL_DAYS = 148
+const DEFAULT_TOTAL_DAYS = 149
 const MOBILE_BREAKPOINT = 768
 
 interface AppProps {
@@ -27,7 +28,10 @@ export function App({ initialManifest }: AppProps) {
       ? buildDaysList(initialManifest.totalDays, initialManifest.days)
       : buildDaysList(DEFAULT_TOTAL_DAYS, []),
   )
-  const [selectedDayNumber, setSelectedDayNumber] = useState<number>(1)
+  const [selectedDayNumber, setSelectedDayNumber] = useState<number>(() => {
+    if (typeof window === 'undefined') return 1
+    return parseDayFromHash(window.location.hash) ?? 1
+  })
   const [filter, setFilter] = useState<DevotionalFilter>('all')
   const [search, setSearch] = useState<string>('')
   const [isMenuOpen, setIsMenuOpen] = useState<boolean>(() =>
@@ -60,6 +64,24 @@ export function App({ initialManifest }: AppProps) {
     }
   }, [initialManifest])
 
+  useEffect(() => {
+    if (typeof window === 'undefined') return
+
+    const syncFromHash = () => {
+      const parsed = parseDayFromHash(window.location.hash)
+      if (parsed !== null && parsed <= days.length) {
+        setSelectedDayNumber(parsed)
+      }
+    }
+
+    if (!parseDayFromHash(window.location.hash)) {
+      window.history.replaceState(null, '', buildDayHash(selectedDayNumber))
+    }
+
+    window.addEventListener('hashchange', syncFromHash)
+    return () => window.removeEventListener('hashchange', syncFromHash)
+  }, [days.length, selectedDayNumber])
+
   const stats = useMemo(() => computeStats(days), [days])
 
   const filteredDays = useMemo(
@@ -74,8 +96,14 @@ export function App({ initialManifest }: AppProps) {
 
   const handleSelectDay = (day: number) => {
     setSelectedDayNumber(day)
-    if (typeof window !== 'undefined' && window.innerWidth <= MOBILE_BREAKPOINT) {
-      setIsMenuOpen(false)
+    if (typeof window !== 'undefined') {
+      const targetHash = buildDayHash(day)
+      if (window.location.hash !== targetHash) {
+        window.location.hash = targetHash
+      }
+      if (window.innerWidth <= MOBILE_BREAKPOINT) {
+        setIsMenuOpen(false)
+      }
     }
   }
 
