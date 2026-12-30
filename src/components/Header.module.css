@@ -172,10 +172,8 @@
     gap: 10px;
   }
 
-  .brandText {
-    display: none;
-  }
-
+  .brandText,
+  .statusBadge,
   .buttonLabel {
     display: none;
   }
