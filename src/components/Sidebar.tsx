@@ -41,7 +41,9 @@ export function Sidebar({
 }: SidebarProps) {
   return (
     <aside
-      className={`${styles.sidebar} ${isOpen ? styles.sidebarOpen : ''}`}
+      className={`${styles.sidebar} ${
+        isOpen ? styles.sidebarOpen : styles.sidebarCollapsed
+      }`}
       aria-label="Lista de devocionais"
     >
       <div className={styles.header}>

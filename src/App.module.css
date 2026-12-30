@@ -7,8 +7,29 @@
   background: #f8fafc;
 }
 
-.mobileTopBar {
-  display: none;
+.floatingMenuButton {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 50;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  background: #0f172a;
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.28);
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.floatingMenuButton:hover {
+  background: #1e293b;
+  transform: translateY(-1px);
 }
 
 .backdrop {
@@ -22,40 +43,10 @@
     overflow: hidden;
   }
 
-  .mobileTopBar {
-    position: sticky;
-    top: 0;
-    z-index: 20;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 10px 14px;
-    background: #0f172a;
-    color: #ffffff;
-  }
-
-  .menuButton {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 12px;
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    border-radius: 8px;
-    background: rgba(255, 255, 255, 0.1);
-    color: #ffffff;
-    font-size: 0.85rem;
-    font-weight: 600;
-    cursor: pointer;
-  }
-
-  .mobileTitle {
-    font-size: 0.9rem;
-    font-weight: 600;
-    color: #e2e8f0;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+  .floatingMenuButton {
+    right: 16px;
+    bottom: 16px;
+    padding: 11px 15px;
   }
 
   .backdrop {

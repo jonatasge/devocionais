@@ -1,84 +1,25 @@
-import type { DayStatus, DevotionalDay } from '../types/devotional'
-import {
-  getDayStatus,
-  hasAnyContent,
-  resolveAssetPath,
-} from '../utils/devotionals'
+import type { DevotionalDay } from '../types/devotional'
+import { hasAnyContent, resolveAssetPath } from '../utils/devotionals'
 import styles from './DayViewer.module.css'
 
 interface DayViewerProps {
   day: DevotionalDay
-  totalDays: number
-  onSelectDay: (day: number) => void
 }
 
-const STATUS_LABELS: Record<DayStatus, string> = {
-  complete: 'Texto e Áudio',
-  'html-only': 'Apenas Texto',
-  'audio-only': 'Apenas Áudio',
-  missing: 'Sem arquivos',
-}
-
-const STATUS_CLASS: Record<DayStatus, string> = {
-  complete: styles.statusComplete,
-  'html-only': styles.statusHtmlOnly,
-  'audio-only': styles.statusAudioOnly,
-  missing: styles.statusMissing,
-}
-
-export function DayViewer({ day, totalDays, onSelectDay }: DayViewerProps) {
-  const status = getDayStatus(day)
+export function DayViewer({ day }: DayViewerProps) {
   const hasContent = hasAnyContent(day)
 
   return (
     <main className={styles.viewer}>
-      <header className={styles.header}>
-        <div className={styles.headerInfo}>
-          <h2 className={styles.dayHeading}>Dia {day.day}</h2>
-          <span className={`${styles.statusBadge} ${STATUS_CLASS[status]}`}>
-            {STATUS_LABELS[status]}
-          </span>
-          {day.htmlPath && (
-            <a
-              className={styles.openLink}
-              href={resolveAssetPath(day.htmlPath)}
-              target="_blank"
-              rel="noreferrer"
-            >
-              Abrir em nova aba
-            </a>
-          )}
-        </div>
-
-        <div className={styles.navButtons}>
-          <button
-            type="button"
-            className={styles.navButton}
-            disabled={day.day <= 1}
-            onClick={() => onSelectDay(day.day - 1)}
-          >
-            Anterior
-          </button>
-          <button
-            type="button"
-            className={styles.navButton}
-            disabled={day.day >= totalDays}
-            onClick={() => onSelectDay(day.day + 1)}
-          >
-            Próximo
-          </button>
-        </div>
-      </header>
-
       <div className={styles.content}>
         {!hasContent ? (
           <section
             className={styles.emptyState}
             aria-label={`Dia ${day.day} sem arquivos`}
           >
-            <h3 className={styles.emptyTitle}>
+            <h2 className={styles.emptyTitle}>
               Nenhum arquivo disponível para o Dia {day.day}
-            </h3>
+            </h2>
             <p className={styles.emptyDescription}>
               Este dia está reservado na lista e será preenchido assim que os
               arquivos faltantes forem adicionados ao projeto.
@@ -87,9 +28,12 @@ export function DayViewer({ day, totalDays, onSelectDay }: DayViewerProps) {
         ) : (
           <>
             {day.audioPath && (
-              <section className={styles.audioCard} aria-label="Áudio do devocional">
+              <section
+                className={styles.audioCard}
+                aria-label="Áudio do devocional"
+              >
                 <div className={styles.sectionHeader}>
-                  <h3 className={styles.sectionTitle}>Áudio Devocional</h3>
+                  <h2 className={styles.sectionTitle}>Áudio Devocional</h2>
                   {day.audioFileName && (
                     <span className={styles.fileName}>{day.audioFileName}</span>
                   )}
@@ -107,7 +51,10 @@ export function DayViewer({ day, totalDays, onSelectDay }: DayViewerProps) {
             )}
 
             {day.htmlPath ? (
-              <section className={styles.htmlCard} aria-label="Texto do devocional">
+              <section
+                className={styles.htmlCard}
+                aria-label="Texto do devocional"
+              >
                 <iframe
                   key={day.htmlPath}
                   className={styles.iframe}
@@ -117,9 +64,9 @@ export function DayViewer({ day, totalDays, onSelectDay }: DayViewerProps) {
               </section>
             ) : (
               <section className={styles.emptyState}>
-                <h3 className={styles.emptyTitle}>
+                <h2 className={styles.emptyTitle}>
                   Texto HTML não disponível para o Dia {day.day}
-                </h3>
+                </h2>
                 <p className={styles.emptyDescription}>
                   Apenas o áudio foi encontrado para este dia. O arquivo HTML
                   poderá ser adicionado depois.

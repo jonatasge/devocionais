@@ -15,6 +15,7 @@ import {
 } from './utils/devotionals'
 
 const DEFAULT_TOTAL_DAYS = 148
+const MOBILE_BREAKPOINT = 768
 
 interface AppProps {
   initialManifest?: DevotionalManifest
@@ -29,7 +30,9 @@ export function App({ initialManifest }: AppProps) {
   const [selectedDayNumber, setSelectedDayNumber] = useState<number>(1)
   const [filter, setFilter] = useState<DevotionalFilter>('all')
   const [search, setSearch] = useState<string>('')
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState<boolean>(false)
+  const [isMenuOpen, setIsMenuOpen] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? window.innerWidth > MOBILE_BREAKPOINT : true,
+  )
 
   useEffect(() => {
     if (initialManifest) return
@@ -71,30 +74,19 @@ export function App({ initialManifest }: AppProps) {
 
   const handleSelectDay = (day: number) => {
     setSelectedDayNumber(day)
-    setIsMobileMenuOpen(false)
+    if (typeof window !== 'undefined' && window.innerWidth <= MOBILE_BREAKPOINT) {
+      setIsMenuOpen(false)
+    }
   }
 
   return (
     <div className={styles.layout}>
-      <div className={styles.mobileTopBar}>
-        <button
-          type="button"
-          className={styles.menuButton}
-          aria-label="Abrir lista de dias"
-          aria-expanded={isMobileMenuOpen}
-          onClick={() => setIsMobileMenuOpen((prev) => !prev)}
-        >
-          ☰ Dias (Dia {selectedDay.day})
-        </button>
-        <span className={styles.mobileTitle}>Central de Devocionais</span>
-      </div>
-
-      {isMobileMenuOpen && (
+      {isMenuOpen && (
         <button
           type="button"
           className={styles.backdrop}
           aria-label="Fechar fundo do menu"
-          onClick={() => setIsMobileMenuOpen(false)}
+          onClick={() => setIsMenuOpen(false)}
         />
       )}
 
@@ -104,17 +96,24 @@ export function App({ initialManifest }: AppProps) {
         filter={filter}
         search={search}
         stats={stats}
-        isOpen={isMobileMenuOpen}
-        onClose={() => setIsMobileMenuOpen(false)}
+        isOpen={isMenuOpen}
+        onClose={() => setIsMenuOpen(false)}
         onSelectDay={handleSelectDay}
         onFilterChange={setFilter}
         onSearchChange={setSearch}
       />
-      <DayViewer
-        day={selectedDay}
-        totalDays={days.length}
-        onSelectDay={handleSelectDay}
-      />
+
+      <DayViewer day={selectedDay} />
+
+      <button
+        type="button"
+        className={styles.floatingMenuButton}
+        aria-label={isMenuOpen ? 'Recolher menu' : 'Abrir menu'}
+        aria-expanded={isMenuOpen}
+        onClick={() => setIsMenuOpen((prev) => !prev)}
+      >
+        {isMenuOpen ? '✕ Recolher menu' : `☰ Dia ${selectedDay.day}`}
+      </button>
     </div>
   )
 }

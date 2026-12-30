@@ -63,7 +63,12 @@ function main() {
 
       if (lower.endsWith('.html') || lower.endsWith('.htm')) {
         const targetName = `dia-${padDay(day)}.html`
-        fs.copyFileSync(fullPath, path.join(HTML_OUT, targetName))
+        const rawHtml = fs.readFileSync(fullPath, 'utf8')
+        const cleanedHtml = rawHtml.replace(
+          /<div\s+class=["']nav["'][^>]*>[\s\S]*?<\/div>/gi,
+          '',
+        )
+        fs.writeFileSync(path.join(HTML_OUT, targetName), cleanedHtml, 'utf8')
         entry.htmlPath = `/devocionais/html/${targetName}`
         entry.htmlFileName = fileName
       } else if (isAudioFile(fileName)) {

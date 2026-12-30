@@ -44,15 +44,18 @@ describe('App', () => {
     render(<App initialManifest={mockManifest} />)
 
     expect(screen.getByRole('button', { name: /Dia 1\b/i })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: /Dia 2.*Sem arquivos/i })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: /Dia 5.*Sem arquivos/i })).toBeInTheDocument()
+    expect(
+      screen.getByRole('button', { name: /Dia 2.*Sem arquivos/i }),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByRole('button', { name: /Dia 5.*Sem arquivos/i }),
+    ).toBeInTheDocument()
 
     // Day 1 is selected initially (HTML only)
     expect(screen.getByTitle('Devocional Dia 1')).toBeInTheDocument()
 
     // Select missing Day 2
     await user.click(screen.getByRole('button', { name: /Dia 2/i }))
-    expect(screen.getByRole('heading', { name: 'Dia 2' })).toBeInTheDocument()
     expect(
       screen.getByText('Nenhum arquivo disponível para o Dia 2'),
     ).toBeInTheDocument()
@@ -65,7 +68,6 @@ describe('App', () => {
 
     await user.click(screen.getByRole('button', { name: /Dia 3/i }))
 
-    expect(screen.getByRole('heading', { name: 'Dia 3' })).toBeInTheDocument()
     expect(screen.getByTitle('Devocional Dia 3')).toHaveAttribute(
       'src',
       '/devocionais/html/dia-003.html',
@@ -87,38 +89,35 @@ describe('App', () => {
     expect(audio).toHaveAttribute('src', '/devocionais/audio/dia-004.mp3')
   })
 
-  it('filters by missing days and navigates with Anterior/Próximo buttons', async () => {
+  it('filters by missing days', async () => {
     const user = userEvent.setup()
     render(<App initialManifest={mockManifest} />)
 
-    const prevButton = screen.getByRole('button', { name: 'Anterior' })
-    const nextButton = screen.getByRole('button', { name: 'Próximo' })
-
-    expect(prevButton).toBeDisabled()
-    await user.click(nextButton)
-    expect(screen.getByRole('heading', { name: 'Dia 2' })).toBeInTheDocument()
-
     await user.click(screen.getByRole('button', { name: 'Faltantes' }))
-    expect(screen.queryByRole('button', { name: /Dia 1\b/i })).not.toBeInTheDocument()
+    expect(
+      screen.queryByRole('button', { name: /Dia 1\b/i }),
+    ).not.toBeInTheDocument()
     expect(screen.getByRole('button', { name: /Dia 2/i })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: /Dia 5/i })).toBeInTheDocument()
   })
 
-  it('toggles mobile drawer and closes it when selecting a day', async () => {
+  it('collapses and expands the menu using the floating button', async () => {
     const user = userEvent.setup()
     render(<App initialManifest={mockManifest} />)
 
-    const toggleButton = screen.getByRole('button', {
-      name: 'Abrir lista de dias',
-      hidden: true,
+    const collapseButton = screen.getByRole('button', {
+      name: 'Recolher menu',
     })
-    expect(toggleButton).toHaveAttribute('aria-expanded', 'false')
+    expect(collapseButton).toHaveAttribute('aria-expanded', 'true')
 
-    await user.click(toggleButton)
-    expect(toggleButton).toHaveAttribute('aria-expanded', 'true')
-    expect(screen.getByLabelText('Fechar lista de dias')).toBeInTheDocument()
+    await user.click(collapseButton)
 
-    await user.click(screen.getByRole('button', { name: /Dia 3/i }))
-    expect(toggleButton).toHaveAttribute('aria-expanded', 'false')
+    const expandButton = screen.getByRole('button', { name: 'Abrir menu' })
+    expect(expandButton).toHaveAttribute('aria-expanded', 'false')
+
+    await user.click(expandButton)
+    expect(
+      screen.getByRole('button', { name: 'Recolher menu' }),
+    ).toHaveAttribute('aria-expanded', 'true')
   })
 })
