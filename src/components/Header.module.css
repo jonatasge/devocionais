@@ -50,24 +50,33 @@
   font-family: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
   font-weight: 700;
   font-size: 14px;
+  line-height: 1;
   color: #0f172a;
   letter-spacing: 0.02em;
 }
 
 .separator {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
   color: #94a3b8;
   font-weight: 600;
 }
 
 .dayHeading {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
   margin: 0;
   font-size: 1.05rem;
+  line-height: 1;
   font-weight: 700;
   color: #0f172a;
 }
 
 .dayDate {
   font-size: 0.9rem;
+  line-height: 1;
   font-weight: 500;
   color: #64748b;
 }
