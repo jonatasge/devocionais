@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { beforeEach, describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { App } from './App'
 import type { DevotionalManifest } from './types/devotional'
 
@@ -174,5 +174,29 @@ describe('App', () => {
     expect(
       screen.getByText('Texto HTML não disponível para o Dia 4'),
     ).toBeInTheDocument()
+  })
+
+  it('scrolls active week and active list item into view on navigation', async () => {
+    const scrollIntoViewMock = vi.fn()
+    Element.prototype.scrollIntoView = scrollIntoViewMock
+
+    const user = userEvent.setup()
+    render(<App initialManifest={mockManifest} />)
+
+    expect(scrollIntoViewMock).toHaveBeenCalled()
+    scrollIntoViewMock.mockClear()
+
+    await user.click(screen.getByRole('button', { name: 'Próximo' }))
+    expect(scrollIntoViewMock).toHaveBeenCalledWith({
+      block: 'nearest',
+      behavior: 'smooth',
+    })
+
+    scrollIntoViewMock.mockClear()
+    await user.click(screen.getByRole('button', { name: 'Lista' }))
+    expect(scrollIntoViewMock).toHaveBeenCalledWith({
+      block: 'nearest',
+      behavior: 'smooth',
+    })
   })
 })

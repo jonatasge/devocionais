@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import type {
   DevotionalDay,
   DevotionalFilter,
@@ -47,8 +47,27 @@ export function Sidebar({
   onSearchChange,
 }: SidebarProps) {
   const [viewMode, setViewMode] = useState<SidebarViewMode>('weeks')
+  const weeksContainerRef = useRef<HTMLDivElement | null>(null)
+  const listContainerRef = useRef<HTMLUListElement | null>(null)
 
   const weeks = useMemo(() => groupDaysByWeek(days), [days])
+
+  useEffect(() => {
+    if (!isOpen) return
+
+    const container =
+      viewMode === 'weeks'
+        ? weeksContainerRef.current
+        : listContainerRef.current
+    if (!container) return
+
+    const activeElement =
+      (viewMode === 'weeks'
+        ? container.querySelector<HTMLElement>('[data-active-week="true"]')
+        : null) ?? container.querySelector<HTMLElement>('[aria-current="true"]')
+
+    activeElement?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' })
+  }, [selectedDay, viewMode, isOpen, days.length])
 
   return (
     <aside
@@ -145,16 +164,22 @@ export function Sidebar({
           Nenhum dia encontrado para este filtro.
         </div>
       ) : viewMode === 'weeks' ? (
-        <div className={styles.weeksContainer} aria-label="Calendário por semanas">
+        <div
+          ref={weeksContainerRef}
+          className={styles.weeksContainer}
+          aria-label="Calendário por semanas"
+        >
           {weeks.map((week) => {
             const daysByNumber = new Map(week.days.map((d) => [d.day, d]))
             const audioDays = week.days.filter((d) => Boolean(d.audioPath))
+            const isActiveWeek = week.days.some((d) => d.day === selectedDay)
 
             return (
               <section
                 key={week.weekNumber}
                 className={styles.weekCard}
                 aria-label={`Semana ${week.weekNumber}`}
+                data-active-week={isActiveWeek ? 'true' : undefined}
               >
                 <div className={styles.weekHeader}>
                   <div>
@@ -247,7 +272,7 @@ export function Sidebar({
           })}
         </div>
       ) : (
-        <ul className={styles.list}>
+        <ul ref={listContainerRef} className={styles.list}>
           {days.map((item) => {
             const status = getDayStatus(item)
             const isSelected = item.day === selectedDay
