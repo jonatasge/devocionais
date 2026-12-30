@@ -34,9 +34,6 @@ export function DayViewer({ day }: DayViewerProps) {
               >
                 <div className={styles.sectionHeader}>
                   <h3 className={styles.sectionTitle}>Áudio Devocional</h3>
-                  {day.audioFileName && (
-                    <span className={styles.fileName}>{day.audioFileName}</span>
-                  )}
                 </div>
                 <audio
                   key={day.audioPath}
