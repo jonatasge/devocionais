@@ -70,6 +70,19 @@ export function DayViewer({
             disabled={day.day <= 1}
             onClick={() => onSelectDay(day.day - 1)}
           >
+            <svg
+              aria-hidden="true"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M15 18l-6-6 6-6" />
+            </svg>
             Anterior
           </button>
           <button
@@ -79,6 +92,19 @@ export function DayViewer({
             onClick={() => onSelectDay(day.day + 1)}
           >
             Próximo
+            <svg
+              aria-hidden="true"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M9 18l6-6-6-6" />
+            </svg>
           </button>
         </div>
       </header>
