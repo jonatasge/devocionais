@@ -92,6 +92,10 @@ export function Header({
           <span className={styles.brandText}>GOD PROVIDER CHURCH</span>
         </div>
 
+        <span className={styles.separator} aria-hidden="true">
+          -
+        </span>
+
         <h2 className={styles.dayHeading}>
           Dia {day.day}{' '}
           <span className={styles.dayDate}>({formatDayDate(day.day)})</span>
