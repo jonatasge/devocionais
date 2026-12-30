@@ -211,7 +211,7 @@ describe('App', () => {
     await user.click(toggleButton)
 
     expect(
-      screen.getByRole('button', { name: '✓ Concluído' }),
+      screen.getByRole('button', { name: 'Concluído' }),
     ).toHaveAttribute('aria-pressed', 'true')
     expect(screen.getByText(/1 concluídos/i)).toBeInTheDocument()
     expect(window.localStorage.getItem('devocionais:completed')).toBe('[1]')
@@ -220,7 +220,7 @@ describe('App', () => {
     render(<App initialManifest={mockManifest} />)
 
     expect(
-      screen.getByRole('button', { name: '✓ Concluído' }),
+      screen.getByRole('button', { name: 'Concluído' }),
     ).toHaveAttribute('aria-pressed', 'true')
   })
 })

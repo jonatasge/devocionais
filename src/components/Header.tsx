@@ -116,14 +116,31 @@ export function Header({
           className={`${styles.completeButton} ${
             isCompleted ? styles.completeButtonActive : ''
           }`}
+          aria-label={isCompleted ? 'Concluído' : 'Marcar concluído'}
           aria-pressed={isCompleted}
           onClick={onToggleCompleted}
         >
-          {isCompleted ? '✓ Concluído' : 'Marcar concluído'}
+          <svg
+            aria-hidden="true"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+          <span className={styles.buttonLabel}>
+            {isCompleted ? 'Concluído' : 'Marcar concluído'}
+          </span>
         </button>
         <button
           type="button"
           className={styles.navButton}
+          aria-label="Anterior"
           disabled={day.day <= 1}
           onClick={() => onSelectDay(day.day - 1)}
         >
@@ -140,15 +157,16 @@ export function Header({
           >
             <path d="M15 18l-6-6 6-6" />
           </svg>
-          Anterior
+          <span className={styles.buttonLabel}>Anterior</span>
         </button>
         <button
           type="button"
           className={styles.navButton}
+          aria-label="Próximo"
           disabled={day.day >= totalDays}
           onClick={() => onSelectDay(day.day + 1)}
         >
-          Próximo
+          <span className={styles.buttonLabel}>Próximo</span>
           <svg
             aria-hidden="true"
             width="16"
