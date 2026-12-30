@@ -11,6 +11,7 @@ import {
   buildDaysList,
   computeStats,
   filterDevotionalDays,
+  formatDayDate,
   resolveAssetPath,
 } from './utils/devotionals'
 import { buildDayHash, parseDayFromHash } from './utils/routing'
@@ -93,6 +94,10 @@ export function App({ initialManifest }: AppProps) {
     () => days.find((d) => d.day === selectedDayNumber) ?? days[0],
     [days, selectedDayNumber],
   )
+
+  useEffect(() => {
+    document.title = `Dia ${selectedDay.day} (${formatDayDate(selectedDay.day)}) • Central de Devocionais`
+  }, [selectedDay.day])
 
   const handleSelectDay = (day: number) => {
     setSelectedDayNumber(day)

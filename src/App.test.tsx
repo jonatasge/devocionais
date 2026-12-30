@@ -168,9 +168,11 @@ describe('App', () => {
     render(<App initialManifest={mockManifest} />)
 
     expect(screen.getByTitle('Devocional Dia 3')).toBeInTheDocument()
+    expect(document.title).toBe('Dia 3 (06/08) • Central de Devocionais')
 
     await user.click(screen.getByRole('button', { name: 'Próximo' }))
     expect(window.location.hash).toBe('#/dia/4')
+    expect(document.title).toBe('Dia 4 (07/08) • Central de Devocionais')
     expect(
       screen.getByText('Texto HTML não disponível para o Dia 4'),
     ).toBeInTheDocument()
