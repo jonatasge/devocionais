@@ -223,4 +223,15 @@ describe('App', () => {
       screen.getByRole('button', { name: 'Concluído' }),
     ).toHaveAttribute('aria-pressed', 'true')
   })
+
+  it('navigates to today devotional when clicking Hoje button in sidebar', async () => {
+    const user = userEvent.setup()
+    render(<App initialManifest={mockManifest} />)
+
+    await user.click(screen.getByRole('button', { name: 'Hoje' }))
+    expect(
+      screen.getByRole('heading', { level: 2, name: /Dia 5/i }),
+    ).toBeInTheDocument()
+    expect(window.location.hash).toBe('#/dia/5')
+  })
 })

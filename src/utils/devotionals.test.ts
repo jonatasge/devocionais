@@ -7,6 +7,7 @@ import {
   formatDayDate,
   getDayDate,
   getDayStatus,
+  getTodayDevotionalDay,
   getWeekNumber,
   groupDaysByWeek,
   hasAnyContent,
@@ -121,5 +122,13 @@ describe('devotionals utils', () => {
       endDateLabel: '17/08',
     })
     expect(weeks[1].days).toHaveLength(3)
+  })
+
+  it('computes today devotional day clamped to available days', () => {
+    expect(getTodayDevotionalDay(149, new Date(2026, 7, 4))).toBe(1)
+    expect(getTodayDevotionalDay(149, new Date(2026, 11, 29))).toBe(148)
+    expect(getTodayDevotionalDay(149, new Date(2026, 11, 30))).toBe(149)
+    expect(getTodayDevotionalDay(149, new Date(2026, 6, 1))).toBe(1)
+    expect(getTodayDevotionalDay(149, new Date(2027, 0, 15))).toBe(149)
   })
 })

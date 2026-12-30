@@ -97,6 +97,20 @@ export function getWeekNumber(day: number): number {
   return Math.floor((day - 1) / 7) + 1
 }
 
+export function getTodayDevotionalDay(
+  totalDays: number,
+  referenceDate: Date = new Date(),
+): number {
+  const todayUtc = Date.UTC(
+    referenceDate.getFullYear(),
+    referenceDate.getMonth(),
+    referenceDate.getDate(),
+  )
+  const startUtc = Date.UTC(START_YEAR, START_MONTH_INDEX, START_DAY_OF_MONTH)
+  const diffDays = Math.floor((todayUtc - startUtc) / 86_400_000) + 1
+  return Math.min(Math.max(diffDays, 1), Math.max(totalDays, 1))
+}
+
 export function groupDaysByWeek(days: DevotionalDay[]): DevotionalWeek[] {
   const weeksMap = new Map<number, DevotionalDay[]>()
 

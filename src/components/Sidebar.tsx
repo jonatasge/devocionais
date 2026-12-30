@@ -9,6 +9,7 @@ import {
   WEEKDAY_LABELS,
   formatDayDate,
   getDayStatus,
+  getTodayDevotionalDay,
   groupDaysByWeek,
 } from '../utils/devotionals'
 import styles from './Sidebar.module.css'
@@ -97,26 +98,35 @@ export function Sidebar({
       </div>
 
       <div className={styles.controls}>
-        <div className={styles.viewSwitch} role="group" aria-label="Modo de visualização">
+        <div className={styles.controlsTopRow}>
+          <div className={styles.viewSwitch} role="group" aria-label="Modo de visualização">
+            <button
+              type="button"
+              className={`${styles.viewButton} ${
+                viewMode === 'weeks' ? styles.viewButtonActive : ''
+              }`}
+              aria-pressed={viewMode === 'weeks'}
+              onClick={() => setViewMode('weeks')}
+            >
+              Semanas
+            </button>
+            <button
+              type="button"
+              className={`${styles.viewButton} ${
+                viewMode === 'list' ? styles.viewButtonActive : ''
+              }`}
+              aria-pressed={viewMode === 'list'}
+              onClick={() => setViewMode('list')}
+            >
+              Lista
+            </button>
+          </div>
           <button
             type="button"
-            className={`${styles.viewButton} ${
-              viewMode === 'weeks' ? styles.viewButtonActive : ''
-            }`}
-            aria-pressed={viewMode === 'weeks'}
-            onClick={() => setViewMode('weeks')}
+            className={styles.todayButton}
+            onClick={() => onSelectDay(getTodayDevotionalDay(stats.total))}
           >
-            Semanas
-          </button>
-          <button
-            type="button"
-            className={`${styles.viewButton} ${
-              viewMode === 'list' ? styles.viewButtonActive : ''
-            }`}
-            aria-pressed={viewMode === 'list'}
-            onClick={() => setViewMode('list')}
-          >
-            Lista
+            Hoje
           </button>
         </div>
 
