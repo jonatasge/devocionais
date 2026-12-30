@@ -41,6 +41,7 @@ const mockManifest: DevotionalManifest = {
 describe('App', () => {
   beforeEach(() => {
     window.location.hash = ''
+    window.localStorage.clear()
   })
   it('lists all days including missing ones and shows empty state for missing days', async () => {
     const user = userEvent.setup()
@@ -196,5 +197,30 @@ describe('App', () => {
       block: 'nearest',
       behavior: 'smooth',
     })
+  })
+
+  it('marks a devotional as completed and persists in localStorage', async () => {
+    const user = userEvent.setup()
+    const { unmount } = render(<App initialManifest={mockManifest} />)
+
+    const toggleButton = screen.getByRole('button', {
+      name: 'Marcar concluído',
+    })
+    expect(toggleButton).toHaveAttribute('aria-pressed', 'false')
+
+    await user.click(toggleButton)
+
+    expect(
+      screen.getByRole('button', { name: '✓ Concluído' }),
+    ).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getByText(/1 concluídos/i)).toBeInTheDocument()
+    expect(window.localStorage.getItem('devocionais:completed')).toBe('[1]')
+
+    unmount()
+    render(<App initialManifest={mockManifest} />)
+
+    expect(
+      screen.getByRole('button', { name: '✓ Concluído' }),
+    ).toHaveAttribute('aria-pressed', 'true')
   })
 })

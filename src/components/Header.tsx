@@ -6,6 +6,8 @@ interface HeaderProps {
   day: DevotionalDay
   totalDays: number
   isMenuOpen: boolean
+  isCompleted: boolean
+  onToggleCompleted: () => void
   onToggleMenu: () => void
   onSelectDay: (day: number) => void
 }
@@ -28,6 +30,8 @@ export function Header({
   day,
   totalDays,
   isMenuOpen,
+  isCompleted,
+  onToggleCompleted,
   onToggleMenu,
   onSelectDay,
 }: HeaderProps) {
@@ -107,6 +111,16 @@ export function Header({
       </div>
 
       <div className={styles.navButtons}>
+        <button
+          type="button"
+          className={`${styles.completeButton} ${
+            isCompleted ? styles.completeButtonActive : ''
+          }`}
+          aria-pressed={isCompleted}
+          onClick={onToggleCompleted}
+        >
+          {isCompleted ? '✓ Concluído' : 'Marcar concluído'}
+        </button>
         <button
           type="button"
           className={styles.navButton}

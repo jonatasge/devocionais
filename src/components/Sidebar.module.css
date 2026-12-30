@@ -247,6 +247,11 @@
   color: #64748b;
 }
 
+.badgeCompleted {
+  background: #dcfce7;
+  color: #15803d;
+}
+
 .emptyList {
   padding: 24px 16px;
   text-align: center;
@@ -352,11 +357,25 @@
   background: #f8fafc;
 }
 
+.calendarCellCompleted {
+  background: #f0fdf4;
+  border-color: #86efac;
+}
+
 .cellDay {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
   font-size: 0.75rem;
   font-weight: 700;
   color: #0f172a;
   line-height: 1;
+}
+
+.cellCheck {
+  color: #16a34a;
+  font-size: 0.65rem;
+  font-weight: 800;
 }
 
 .cellDate {

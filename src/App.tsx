@@ -16,6 +16,7 @@ import {
   resolveAssetPath,
 } from './utils/devotionals'
 import { buildDayHash, parseDayFromHash } from './utils/routing'
+import { loadCompletedDays, saveCompletedDays } from './utils/storage'
 
 const DEFAULT_TOTAL_DAYS = 149
 const MOBILE_BREAKPOINT = 768
@@ -38,6 +39,9 @@ export function App({ initialManifest }: AppProps) {
   const [search, setSearch] = useState<string>('')
   const [isMenuOpen, setIsMenuOpen] = useState<boolean>(() =>
     typeof window !== 'undefined' ? window.innerWidth > MOBILE_BREAKPOINT : true,
+  )
+  const [completedDays, setCompletedDays] = useState<Set<number>>(() =>
+    loadCompletedDays(),
   )
 
   useEffect(() => {
@@ -113,12 +117,27 @@ export function App({ initialManifest }: AppProps) {
     }
   }
 
+  const handleToggleCompleted = (day: number) => {
+    setCompletedDays((prev) => {
+      const next = new Set(prev)
+      if (next.has(day)) {
+        next.delete(day)
+      } else {
+        next.add(day)
+      }
+      saveCompletedDays(next)
+      return next
+    })
+  }
+
   return (
     <div className={styles.layout}>
       <Header
         day={selectedDay}
         totalDays={days.length}
         isMenuOpen={isMenuOpen}
+        isCompleted={completedDays.has(selectedDay.day)}
+        onToggleCompleted={() => handleToggleCompleted(selectedDay.day)}
         onToggleMenu={() => setIsMenuOpen((prev) => !prev)}
         onSelectDay={handleSelectDay}
       />
@@ -139,6 +158,7 @@ export function App({ initialManifest }: AppProps) {
           filter={filter}
           search={search}
           stats={stats}
+          completedDays={completedDays}
           isOpen={isMenuOpen}
           onSelectDay={handleSelectDay}
           onFilterChange={setFilter}

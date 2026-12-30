@@ -19,6 +19,7 @@ interface SidebarProps {
   filter: DevotionalFilter
   search: string
   stats: DevotionalStats
+  completedDays: Set<number>
   isOpen?: boolean
   onSelectDay: (day: number) => void
   onFilterChange: (filter: DevotionalFilter) => void
@@ -39,6 +40,7 @@ export function Sidebar({
   filter,
   search,
   stats,
+  completedDays,
   isOpen = false,
   onSelectDay,
   onFilterChange,
@@ -75,7 +77,9 @@ export function Sidebar({
       aria-label="Lista de devocionais"
     >
       <div className={styles.header}>
-        <p className={styles.subtitle}>{stats.total} dias cadastrados</p>
+        <p className={styles.subtitle}>
+          {stats.total} dias cadastrados · {completedDays.size} concluídos
+        </p>
         <div className={styles.statsGrid}>
           <div className={styles.statCard}>
             <span className={styles.statValue}>{stats.withHtml}</span>
@@ -204,6 +208,7 @@ export function Sidebar({
                     const status = getDayStatus(item)
                     const isSelected = item.day === selectedDay
                     const isMissing = status === 'missing'
+                    const isCompleted = completedDays.has(item.day)
                     const dateLabel = formatDayDate(item.day)
 
                     return (
@@ -212,14 +217,23 @@ export function Sidebar({
                         type="button"
                         className={`${styles.calendarCell} ${
                           isSelected ? styles.calendarCellSelected : ''
-                        } ${isMissing ? styles.calendarCellMissing : ''}`}
-                        aria-label={`Dia ${item.day} (${dateLabel})${
-                          isMissing ? ' - Sem arquivos' : ''
+                        } ${isMissing ? styles.calendarCellMissing : ''} ${
+                          isCompleted ? styles.calendarCellCompleted : ''
                         }`}
+                        aria-label={`Dia ${item.day} (${dateLabel})${
+                          isCompleted ? ' - Concluído' : ''
+                        }${isMissing ? ' - Sem arquivos' : ''}`}
                         aria-current={isSelected ? 'true' : undefined}
                         onClick={() => onSelectDay(item.day)}
                       >
-                        <span className={styles.cellDay}>{item.day}</span>
+                        <span className={styles.cellDay}>
+                          {item.day}
+                          {isCompleted && (
+                            <span className={styles.cellCheck} aria-hidden="true">
+                              ✓
+                            </span>
+                          )}
+                        </span>
                         <span className={styles.cellDate}>{dateLabel}</span>
                         <span className={styles.cellDots}>
                           {item.htmlPath && (
@@ -243,6 +257,7 @@ export function Sidebar({
             const status = getDayStatus(item)
             const isSelected = item.day === selectedDay
             const isMissing = status === 'missing'
+            const isCompleted = completedDays.has(item.day)
 
             return (
               <li key={item.day} className={styles.listItem}>
@@ -258,6 +273,13 @@ export function Sidebar({
                     Dia {item.day} ({formatDayDate(item.day)})
                   </span>
                   <span className={styles.badges}>
+                    {isCompleted && (
+                      <span
+                        className={`${styles.badge} ${styles.badgeCompleted}`}
+                      >
+                        ✓
+                      </span>
+                    )}
                     {item.htmlPath && (
                       <span className={`${styles.badge} ${styles.badgeHtml}`}>
                         HTML

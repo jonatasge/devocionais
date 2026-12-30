@@ -130,6 +130,36 @@
   cursor: not-allowed;
 }
 
+.completeButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #334155;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.completeButton:hover {
+  background: #f1f5f9;
+}
+
+.completeButtonActive {
+  background: #16a34a;
+  border-color: #16a34a;
+  color: #ffffff;
+}
+
+.completeButtonActive:hover {
+  background: #15803d;
+}
+
 @media (max-width: 768px) {
   .header {
     flex-direction: column;
@@ -142,6 +172,11 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 8px;
+  }
+
+  .completeButton {
+    grid-column: 1 / -1;
+    padding: 8px 12px;
   }
 
   .navButton {
