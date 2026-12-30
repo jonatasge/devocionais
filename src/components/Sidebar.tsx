@@ -114,39 +114,37 @@ export function Sidebar({
           <span className={styles.progressCount}>
             {completedDays.size}/{stats.total}
           </span>
-        </div>
-      </div>
-
-      <div className={styles.controls}>
-        <div className={styles.controlsTopRow}>
-          <div className={styles.viewSwitch} role="group" aria-label="Modo de visualização">
-            <button
-              type="button"
-              className={`${styles.viewButton} ${
-                viewMode === 'weeks' ? styles.viewButtonActive : ''
-              }`}
-              aria-pressed={viewMode === 'weeks'}
-              onClick={() => handleViewModeChange('weeks')}
-            >
-              Semanas
-            </button>
-            <button
-              type="button"
-              className={`${styles.viewButton} ${
-                viewMode === 'list' ? styles.viewButtonActive : ''
-              }`}
-              aria-pressed={viewMode === 'list'}
-              onClick={() => handleViewModeChange('list')}
-            >
-              Lista
-            </button>
-          </div>
           <button
             type="button"
             className={styles.todayButton}
             onClick={() => onSelectDay(getTodayDevotionalDay(stats.total))}
           >
             Hoje
+          </button>
+        </div>
+      </div>
+
+      <div className={styles.controls}>
+        <div className={styles.viewSwitch} role="group" aria-label="Modo de visualização">
+          <button
+            type="button"
+            className={`${styles.viewButton} ${
+              viewMode === 'weeks' ? styles.viewButtonActive : ''
+            }`}
+            aria-pressed={viewMode === 'weeks'}
+            onClick={() => handleViewModeChange('weeks')}
+          >
+            Semanas
+          </button>
+          <button
+            type="button"
+            className={`${styles.viewButton} ${
+              viewMode === 'list' ? styles.viewButtonActive : ''
+            }`}
+            aria-pressed={viewMode === 'list'}
+            onClick={() => handleViewModeChange('list')}
+          >
+            Lista
           </button>
         </div>
 
