@@ -2,12 +2,23 @@ export type DayStatus = 'complete' | 'html-only' | 'audio-only' | 'missing'
 
 export type DevotionalFilter = 'all' | DayStatus
 
+export type SidebarViewMode = 'weeks' | 'list'
+
 export interface DevotionalDay {
   day: number
   htmlPath: string | null
   audioPath: string | null
   htmlFileName: string | null
   audioFileName: string | null
+}
+
+export interface DevotionalWeek {
+  weekNumber: number
+  startDay: number
+  endDay: number
+  startDateLabel: string
+  endDateLabel: string
+  days: DevotionalDay[]
 }
 
 export interface DevotionalManifest {

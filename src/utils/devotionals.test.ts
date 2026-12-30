@@ -4,7 +4,11 @@ import {
   buildDaysList,
   computeStats,
   filterDevotionalDays,
+  formatDayDate,
+  getDayDate,
   getDayStatus,
+  getWeekNumber,
+  groupDaysByWeek,
   hasAnyContent,
 } from './devotionals'
 
@@ -82,5 +86,39 @@ describe('devotionals utils', () => {
       complete: 1,
       missing: 1,
     })
+  })
+
+  it('maps day 1 to Monday August 3, 2026 and groups weeks Mon-Sun', () => {
+    const day1 = getDayDate(1)
+    expect(day1.getUTCFullYear()).toBe(2026)
+    expect(day1.getUTCMonth()).toBe(7)
+    expect(day1.getUTCDate()).toBe(3)
+    expect(day1.getUTCDay()).toBe(1) // Monday
+
+    expect(formatDayDate(1)).toBe('03/08')
+    expect(formatDayDate(7)).toBe('09/08')
+    expect(formatDayDate(8)).toBe('10/08')
+    expect(getWeekNumber(1)).toBe(1)
+    expect(getWeekNumber(7)).toBe(1)
+    expect(getWeekNumber(8)).toBe(2)
+
+    const weeks = groupDaysByWeek(buildDaysList(10, []))
+    expect(weeks).toHaveLength(2)
+    expect(weeks[0]).toMatchObject({
+      weekNumber: 1,
+      startDay: 1,
+      endDay: 7,
+      startDateLabel: '03/08',
+      endDateLabel: '09/08',
+    })
+    expect(weeks[0].days).toHaveLength(7)
+    expect(weeks[1]).toMatchObject({
+      weekNumber: 2,
+      startDay: 8,
+      endDay: 14,
+      startDateLabel: '10/08',
+      endDateLabel: '16/08',
+    })
+    expect(weeks[1].days).toHaveLength(3)
   })
 })

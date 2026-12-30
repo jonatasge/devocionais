@@ -3,7 +3,14 @@ import type {
   DevotionalDay,
   DevotionalFilter,
   DevotionalStats,
+  DevotionalWeek,
 } from '../types/devotional'
+
+const START_YEAR = 2026
+const START_MONTH_INDEX = 7 // August (0-based)
+const START_DAY_OF_MONTH = 3 // August 3, 2026 (Monday)
+
+export const WEEKDAY_LABELS = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'] as const
 
 export function getDayStatus(day: DevotionalDay): DayStatus {
   const hasHtml = Boolean(day.htmlPath)
@@ -73,6 +80,51 @@ export function filterDevotionalDays(
       dayLabel.includes(normalizedSearch)
     )
   })
+}
+
+export function getDayDate(day: number): Date {
+  return new Date(Date.UTC(START_YEAR, START_MONTH_INDEX, START_DAY_OF_MONTH + (day - 1)))
+}
+
+export function formatDayDate(day: number): string {
+  const date = getDayDate(day)
+  const dd = String(date.getUTCDate()).padStart(2, '0')
+  const mm = String(date.getUTCMonth() + 1).padStart(2, '0')
+  return `${dd}/${mm}`
+}
+
+export function getWeekNumber(day: number): number {
+  return Math.floor((day - 1) / 7) + 1
+}
+
+export function groupDaysByWeek(days: DevotionalDay[]): DevotionalWeek[] {
+  const weeksMap = new Map<number, DevotionalDay[]>()
+
+  for (const day of days) {
+    const weekNumber = getWeekNumber(day.day)
+    const bucket = weeksMap.get(weekNumber)
+    if (bucket) {
+      bucket.push(day)
+    } else {
+      weeksMap.set(weekNumber, [day])
+    }
+  }
+
+  const weeks: DevotionalWeek[] = []
+  for (const [weekNumber, weekDays] of weeksMap.entries()) {
+    const startDay = (weekNumber - 1) * 7 + 1
+    const endDay = weekNumber * 7
+    weeks.push({
+      weekNumber,
+      startDay,
+      endDay,
+      startDateLabel: formatDayDate(startDay),
+      endDateLabel: formatDayDate(endDay),
+      days: weekDays,
+    })
+  }
+
+  return weeks
 }
 
 export function resolveAssetPath(assetPath: string): string {

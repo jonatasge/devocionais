@@ -1,9 +1,16 @@
+import { useMemo, useState } from 'react'
 import type {
   DevotionalDay,
   DevotionalFilter,
   DevotionalStats,
+  SidebarViewMode,
 } from '../types/devotional'
-import { getDayStatus } from '../utils/devotionals'
+import {
+  WEEKDAY_LABELS,
+  formatDayDate,
+  getDayStatus,
+  groupDaysByWeek,
+} from '../utils/devotionals'
 import styles from './Sidebar.module.css'
 
 interface SidebarProps {
@@ -39,6 +46,10 @@ export function Sidebar({
   onFilterChange,
   onSearchChange,
 }: SidebarProps) {
+  const [viewMode, setViewMode] = useState<SidebarViewMode>('weeks')
+
+  const weeks = useMemo(() => groupDaysByWeek(days), [days])
+
   return (
     <aside
       className={`${styles.sidebar} ${
@@ -60,9 +71,7 @@ export function Sidebar({
             </button>
           )}
         </div>
-        <p className={styles.subtitle}>
-          {stats.total} dias cadastrados
-        </p>
+        <p className={styles.subtitle}>{stats.total} dias cadastrados</p>
         <div className={styles.statsGrid}>
           <div className={styles.statCard}>
             <span className={styles.statValue}>{stats.withHtml}</span>
@@ -80,6 +89,29 @@ export function Sidebar({
       </div>
 
       <div className={styles.controls}>
+        <div className={styles.viewSwitch} role="group" aria-label="Modo de visualização">
+          <button
+            type="button"
+            className={`${styles.viewButton} ${
+              viewMode === 'weeks' ? styles.viewButtonActive : ''
+            }`}
+            aria-pressed={viewMode === 'weeks'}
+            onClick={() => setViewMode('weeks')}
+          >
+            Semanas
+          </button>
+          <button
+            type="button"
+            className={`${styles.viewButton} ${
+              viewMode === 'list' ? styles.viewButtonActive : ''
+            }`}
+            aria-pressed={viewMode === 'list'}
+            onClick={() => setViewMode('list')}
+          >
+            Lista
+          </button>
+        </div>
+
         <input
           type="search"
           className={styles.searchInput}
@@ -112,6 +144,108 @@ export function Sidebar({
         <div className={styles.emptyList}>
           Nenhum dia encontrado para este filtro.
         </div>
+      ) : viewMode === 'weeks' ? (
+        <div className={styles.weeksContainer} aria-label="Calendário por semanas">
+          {weeks.map((week) => {
+            const daysByNumber = new Map(week.days.map((d) => [d.day, d]))
+            const audioDays = week.days.filter((d) => Boolean(d.audioPath))
+
+            return (
+              <section
+                key={week.weekNumber}
+                className={styles.weekCard}
+                aria-label={`Semana ${week.weekNumber}`}
+              >
+                <div className={styles.weekHeader}>
+                  <div>
+                    <h2 className={styles.weekTitle}>
+                      Semana {week.weekNumber}
+                    </h2>
+                    <span className={styles.weekRange}>
+                      {week.startDateLabel} – {week.endDateLabel}
+                    </span>
+                  </div>
+                  <span className={styles.weekAudioCount}>
+                    {audioDays.length} {audioDays.length === 1 ? 'áudio' : 'áudios'}
+                  </span>
+                </div>
+
+                <div className={styles.calendarGrid}>
+                  {WEEKDAY_LABELS.map((label) => (
+                    <span key={label} className={styles.weekdayHeader}>
+                      {label}
+                    </span>
+                  ))}
+
+                  {Array.from({ length: 7 }, (_, offset) => {
+                    const dayNum = week.startDay + offset
+                    const item = daysByNumber.get(dayNum)
+
+                    if (!item) {
+                      return (
+                        <span
+                          key={dayNum}
+                          className={styles.calendarCellEmpty}
+                          aria-hidden="true"
+                        />
+                      )
+                    }
+
+                    const status = getDayStatus(item)
+                    const isSelected = item.day === selectedDay
+                    const isMissing = status === 'missing'
+                    const dateLabel = formatDayDate(item.day)
+
+                    return (
+                      <button
+                        key={item.day}
+                        type="button"
+                        className={`${styles.calendarCell} ${
+                          isSelected ? styles.calendarCellSelected : ''
+                        } ${isMissing ? styles.calendarCellMissing : ''}`}
+                        aria-label={`Dia ${item.day} (${dateLabel})${
+                          isMissing ? ' - Sem arquivos' : ''
+                        }`}
+                        aria-current={isSelected ? 'true' : undefined}
+                        onClick={() => onSelectDay(item.day)}
+                      >
+                        <span className={styles.cellDay}>{item.day}</span>
+                        <span className={styles.cellDate}>{dateLabel}</span>
+                        <span className={styles.cellDots}>
+                          {item.htmlPath && (
+                            <span className={styles.dotHtml} title="HTML" />
+                          )}
+                          {item.audioPath && (
+                            <span className={styles.dotAudio} title="Áudio" />
+                          )}
+                        </span>
+                      </button>
+                    )
+                  })}
+                </div>
+
+                {audioDays.length > 0 && (
+                  <div className={styles.weekAudios}>
+                    {audioDays.map((item) => (
+                      <button
+                        key={item.day}
+                        type="button"
+                        className={`${styles.weekAudioChip} ${
+                          item.day === selectedDay
+                            ? styles.weekAudioChipActive
+                            : ''
+                        }`}
+                        onClick={() => onSelectDay(item.day)}
+                      >
+                        ♪ Dia {item.day}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </section>
+            )
+          })}
+        </div>
       ) : (
         <ul className={styles.list}>
           {days.map((item) => {
@@ -129,7 +263,9 @@ export function Sidebar({
                   aria-current={isSelected ? 'true' : undefined}
                   onClick={() => onSelectDay(item.day)}
                 >
-                  <span className={styles.dayTitle}>Dia {item.day}</span>
+                  <span className={styles.dayTitle}>
+                    Dia {item.day} ({formatDayDate(item.day)})
+                  </span>
                   <span className={styles.badges}>
                     {item.htmlPath && (
                       <span className={`${styles.badge} ${styles.badgeHtml}`}>

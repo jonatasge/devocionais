@@ -66,7 +66,7 @@ describe('App', () => {
     const user = userEvent.setup()
     render(<App initialManifest={mockManifest} />)
 
-    await user.click(screen.getByRole('button', { name: /Dia 3/i }))
+    await user.click(screen.getByRole('button', { name: /^Dia 3\b/i }))
 
     expect(screen.getByTitle('Devocional Dia 3')).toHaveAttribute(
       'src',
@@ -80,7 +80,7 @@ describe('App', () => {
     const user = userEvent.setup()
     render(<App initialManifest={mockManifest} />)
 
-    await user.click(screen.getByRole('button', { name: /Dia 4/i }))
+    await user.click(screen.getByRole('button', { name: /^Dia 4\b/i }))
 
     expect(
       screen.getByText('Texto HTML não disponível para o Dia 4'),
@@ -119,5 +119,29 @@ describe('App', () => {
     expect(
       screen.getByRole('button', { name: 'Recolher menu' }),
     ).toHaveAttribute('aria-expanded', 'true')
+  })
+
+  it('displays weekly calendar with Mon-Sun dates and week audio chips', async () => {
+    const user = userEvent.setup()
+    render(<App initialManifest={mockManifest} />)
+
+    expect(
+      screen.getByLabelText('Calendário por semanas'),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByRole('region', { name: 'Semana 1' }),
+    ).toBeInTheDocument()
+    expect(screen.getByText('03/08 – 09/08')).toBeInTheDocument()
+    expect(screen.getByText('2 áudios')).toBeInTheDocument()
+
+    // Click audio chip for Day 3 in Semana 1
+    await user.click(screen.getByRole('button', { name: '♪ Dia 3' }))
+    expect(screen.getByTitle('Devocional Dia 3')).toBeInTheDocument()
+
+    // Switch to Lista mode
+    await user.click(screen.getByRole('button', { name: 'Lista' }))
+    expect(
+      screen.getByRole('button', { name: /Dia 1 \(03\/08\)/i }),
+    ).toBeInTheDocument()
   })
 })
