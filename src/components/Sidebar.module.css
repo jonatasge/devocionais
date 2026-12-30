@@ -381,8 +381,29 @@
 }
 
 .calendarCellCompleted {
-  background: #f0fdf4;
-  border-color: #86efac;
+  background: #16a34a;
+  border-color: #16a34a;
+}
+
+.calendarCellCompleted:hover {
+  background: #15803d;
+}
+
+.calendarCellCompleted.calendarCellSelected {
+  background: #16a34a;
+  border-color: #0f172a;
+  box-shadow: inset 0 0 0 1px #0f172a;
+}
+
+.calendarCellCompleted .cellDay,
+.calendarCellCompleted .cellDate,
+.calendarCellCompleted .cellCheck {
+  color: #ffffff;
+}
+
+.calendarCellCompleted .dotHtml,
+.calendarCellCompleted .dotAudio {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.85);
 }
 
 .cellDay {
