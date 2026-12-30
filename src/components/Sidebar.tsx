@@ -34,7 +34,7 @@ interface SidebarProps {
 
 const FILTER_OPTIONS: Array<{ value: DevotionalFilter; label: string }> = [
   { value: 'all', label: 'Todos' },
-  { value: 'complete', label: 'Completos' },
+  { value: 'completed', label: 'Concluídos' },
   { value: 'html-only', label: 'Só texto' },
   { value: 'audio-only', label: 'Só áudio' },
   { value: 'missing', label: 'Faltantes' },

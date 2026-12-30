@@ -72,11 +72,22 @@ describe('devotionals utils', () => {
     expect(days[3].audioPath).toBe('/d.mp3')
   })
 
-  it('filters days by status and search term', () => {
+  it('filters days by status, completed set, and search term', () => {
     expect(filterDevotionalDays(sampleDays, 'missing', '')).toHaveLength(1)
-    expect(filterDevotionalDays(sampleDays, 'complete', '')[0].day).toBe(14)
-    expect(filterDevotionalDays(sampleDays, 'all', '15').map((d) => d.day)).toEqual([15])
-    expect(filterDevotionalDays(sampleDays, 'all', 'Dia 2').map((d) => d.day)).toEqual([2])
+    expect(filterDevotionalDays(sampleDays, 'completed', '', new Set())).toEqual(
+      [],
+    )
+    expect(
+      filterDevotionalDays(sampleDays, 'completed', '', new Set([14])).map(
+        (d) => d.day,
+      ),
+    ).toEqual([14])
+    expect(
+      filterDevotionalDays(sampleDays, 'all', '15').map((d) => d.day),
+    ).toEqual([15])
+    expect(
+      filterDevotionalDays(sampleDays, 'all', 'Dia 2').map((d) => d.day),
+    ).toEqual([2])
   })
 
   it('computes summary stats accurately', () => {

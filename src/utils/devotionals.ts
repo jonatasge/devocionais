@@ -62,11 +62,16 @@ export function filterDevotionalDays(
   days: DevotionalDay[],
   filter: DevotionalFilter,
   search: string,
+  completedDays: Set<number> = new Set(),
 ): DevotionalDay[] {
   const normalizedSearch = search.trim().toLowerCase()
 
   return days.filter((day) => {
-    if (filter !== 'all' && getDayStatus(day) !== filter) {
+    if (filter === 'completed') {
+      if (!completedDays.has(day.day)) {
+        return false
+      }
+    } else if (filter !== 'all' && getDayStatus(day) !== filter) {
       return false
     }
 

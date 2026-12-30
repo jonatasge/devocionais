@@ -260,4 +260,17 @@ describe('App', () => {
       'true',
     )
   })
+
+  it('shows empty list under Concluídos filter when nothing is marked completed', async () => {
+    const user = userEvent.setup()
+    render(<App initialManifest={mockManifest} />)
+
+    await user.click(screen.getByRole('button', { name: 'Concluídos' }))
+    expect(
+      screen.getByText('Nenhum dia encontrado para este filtro.'),
+    ).toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: 'Marcar concluído' }))
+    expect(screen.getByRole('button', { name: /^Dia 1\b/i })).toBeInTheDocument()
+  })
 })

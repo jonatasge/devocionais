@@ -100,8 +100,8 @@ export function App({ initialManifest }: AppProps) {
   const stats = useMemo(() => computeStats(days), [days])
 
   const filteredDays = useMemo(
-    () => filterDevotionalDays(days, filter, search),
-    [days, filter, search],
+    () => filterDevotionalDays(days, filter, search, completedDays),
+    [days, filter, search, completedDays],
   )
 
   const selectedDay = useMemo(
