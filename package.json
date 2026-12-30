@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
-    "sync-files": "node scripts/sync-devocionais.mjs"
+    "sync-files": "node scripts/sync-devocionais.mjs",
+    "deploy": "npm run build && node scripts/deploy-gh-pages.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",

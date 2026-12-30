@@ -27,3 +27,4 @@ dist-ssr
 raw-files/
 public/devocionais/html/
 public/devocionais/audio/
+.gh-pages-cache/
