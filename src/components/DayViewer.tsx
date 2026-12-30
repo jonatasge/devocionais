@@ -38,6 +38,16 @@ export function DayViewer({ day, totalDays, onSelectDay }: DayViewerProps) {
           <span className={`${styles.statusBadge} ${STATUS_CLASS[status]}`}>
             {STATUS_LABELS[status]}
           </span>
+          {day.htmlPath && (
+            <a
+              className={styles.openLink}
+              href={resolveAssetPath(day.htmlPath)}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Abrir em nova aba
+            </a>
+          )}
         </div>
 
         <div className={styles.navButtons}>
@@ -98,17 +108,6 @@ export function DayViewer({ day, totalDays, onSelectDay }: DayViewerProps) {
 
             {day.htmlPath ? (
               <section className={styles.htmlCard} aria-label="Texto do devocional">
-                <div className={styles.htmlToolbar}>
-                  <h3 className={styles.sectionTitle}>Devocional (HTML)</h3>
-                  <a
-                    className={styles.openLink}
-                    href={resolveAssetPath(day.htmlPath)}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    Abrir em nova aba
-                  </a>
-                </div>
                 <iframe
                   key={day.htmlPath}
                   className={styles.iframe}
