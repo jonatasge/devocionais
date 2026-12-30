@@ -88,16 +88,17 @@ describe('devotionals utils', () => {
     })
   })
 
-  it('maps day 1 to Monday August 3, 2026 and groups weeks Mon-Sun', () => {
+  it('maps day 1 to Tuesday August 4, 2026 and groups weeks Tue-Mon', () => {
     const day1 = getDayDate(1)
     expect(day1.getUTCFullYear()).toBe(2026)
     expect(day1.getUTCMonth()).toBe(7)
-    expect(day1.getUTCDate()).toBe(3)
-    expect(day1.getUTCDay()).toBe(1) // Monday
+    expect(day1.getUTCDate()).toBe(4)
+    expect(day1.getUTCDay()).toBe(2) // Tuesday
 
-    expect(formatDayDate(1)).toBe('03/08')
-    expect(formatDayDate(7)).toBe('09/08')
-    expect(formatDayDate(8)).toBe('10/08')
+    expect(formatDayDate(1)).toBe('04/08')
+    expect(formatDayDate(7)).toBe('10/08')
+    expect(formatDayDate(8)).toBe('11/08')
+    expect(formatDayDate(148)).toBe('29/12')
     expect(getWeekNumber(1)).toBe(1)
     expect(getWeekNumber(7)).toBe(1)
     expect(getWeekNumber(8)).toBe(2)
@@ -108,16 +109,16 @@ describe('devotionals utils', () => {
       weekNumber: 1,
       startDay: 1,
       endDay: 7,
-      startDateLabel: '03/08',
-      endDateLabel: '09/08',
+      startDateLabel: '04/08',
+      endDateLabel: '10/08',
     })
     expect(weeks[0].days).toHaveLength(7)
     expect(weeks[1]).toMatchObject({
       weekNumber: 2,
       startDay: 8,
       endDay: 14,
-      startDateLabel: '10/08',
-      endDateLabel: '16/08',
+      startDateLabel: '11/08',
+      endDateLabel: '17/08',
     })
     expect(weeks[1].days).toHaveLength(3)
   })

@@ -8,9 +8,9 @@ import type {
 
 const START_YEAR = 2026
 const START_MONTH_INDEX = 7 // August (0-based)
-const START_DAY_OF_MONTH = 3 // August 3, 2026 (Monday)
+const START_DAY_OF_MONTH = 4 // August 4, 2026 (Tuesday)
 
-export const WEEKDAY_LABELS = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'] as const
+export const WEEKDAY_LABELS = ['Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom', 'Seg'] as const
 
 export function getDayStatus(day: DevotionalDay): DayStatus {
   const hasHtml = Boolean(day.htmlPath)
