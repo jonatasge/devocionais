@@ -83,6 +83,11 @@ describe('devotionals utils', () => {
       ),
     ).toEqual([14])
     expect(
+      filterDevotionalDays(sampleDays, 'pending', '', new Set([14])).map(
+        (d) => d.day,
+      ),
+    ).toEqual([1, 2, 15])
+    expect(
       filterDevotionalDays(sampleDays, 'all', '15').map((d) => d.day),
     ).toEqual([15])
     expect(

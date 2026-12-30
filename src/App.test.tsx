@@ -272,5 +272,11 @@ describe('App', () => {
 
     await user.click(screen.getByRole('button', { name: 'Marcar concluído' }))
     expect(screen.getByRole('button', { name: /^Dia 1\b/i })).toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: 'Não concluídos' }))
+    expect(
+      screen.queryByRole('button', { name: /^Dia 1\b/i }),
+    ).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /^Dia 2\b/i })).toBeInTheDocument()
   })
 })
