@@ -75,7 +75,6 @@ export function Sidebar({
       aria-label="Lista de devocionais"
     >
       <div className={styles.header}>
-        <h1 className={styles.title}>Central de Devocionais</h1>
         <p className={styles.subtitle}>{stats.total} dias cadastrados</p>
         <div className={styles.statsGrid}>
           <div className={styles.statCard}>
@@ -234,25 +233,6 @@ export function Sidebar({
                     )
                   })}
                 </div>
-
-                {audioDays.length > 0 && (
-                  <div className={styles.weekAudios}>
-                    {audioDays.map((item) => (
-                      <button
-                        key={item.day}
-                        type="button"
-                        className={`${styles.weekAudioChip} ${
-                          item.day === selectedDay
-                            ? styles.weekAudioChipActive
-                            : ''
-                        }`}
-                        onClick={() => onSelectDay(item.day)}
-                      >
-                        ♪ Dia {item.day}
-                      </button>
-                    ))}
-                  </div>
-                )}
               </section>
             )
           })}

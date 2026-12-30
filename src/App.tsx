@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import styles from './App.module.css'
 import { DayViewer } from './components/DayViewer'
+import { Header } from './components/Header'
 import { Sidebar } from './components/Sidebar'
 import type {
   DevotionalDay,
@@ -96,7 +97,7 @@ export function App({ initialManifest }: AppProps) {
   )
 
   useEffect(() => {
-    document.title = `Dia ${selectedDay.day} (${formatDayDate(selectedDay.day)}) • Central de Devocionais`
+    document.title = `God Provider Church - Dia ${selectedDay.day} (${formatDayDate(selectedDay.day)})`
   }, [selectedDay.day])
 
   const handleSelectDay = (day: number) => {
@@ -114,34 +115,38 @@ export function App({ initialManifest }: AppProps) {
 
   return (
     <div className={styles.layout}>
-      {isMenuOpen && (
-        <button
-          type="button"
-          className={styles.backdrop}
-          aria-label="Fechar fundo do menu"
-          onClick={() => setIsMenuOpen(false)}
-        />
-      )}
-
-      <Sidebar
-        days={filteredDays}
-        selectedDay={selectedDay.day}
-        filter={filter}
-        search={search}
-        stats={stats}
-        isOpen={isMenuOpen}
-        onSelectDay={handleSelectDay}
-        onFilterChange={setFilter}
-        onSearchChange={setSearch}
-      />
-
-      <DayViewer
+      <Header
         day={selectedDay}
         totalDays={days.length}
         isMenuOpen={isMenuOpen}
         onToggleMenu={() => setIsMenuOpen((prev) => !prev)}
         onSelectDay={handleSelectDay}
       />
+
+      <div className={styles.workspace}>
+        {isMenuOpen && (
+          <button
+            type="button"
+            className={styles.backdrop}
+            aria-label="Fechar fundo do menu"
+            onClick={() => setIsMenuOpen(false)}
+          />
+        )}
+
+        <Sidebar
+          days={filteredDays}
+          selectedDay={selectedDay.day}
+          filter={filter}
+          search={search}
+          stats={stats}
+          isOpen={isMenuOpen}
+          onSelectDay={handleSelectDay}
+          onFilterChange={setFilter}
+          onSearchChange={setSearch}
+        />
+
+        <DayViewer day={selectedDay} />
+      </div>
     </div>
   )
 }

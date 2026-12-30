@@ -145,9 +145,10 @@ describe('App', () => {
     ).toBeInTheDocument()
     expect(screen.getByText('04/08 – 10/08')).toBeInTheDocument()
     expect(screen.getByText('2 áudios')).toBeInTheDocument()
+    expect(screen.getByText('GOD PROVIDER CHURCH')).toBeInTheDocument()
 
-    // Click audio chip for Day 3 in Semana 1
-    await user.click(screen.getByRole('button', { name: '♪ Dia 3' }))
+    // Click Day 3 in Semana 1 calendar
+    await user.click(screen.getByRole('button', { name: /^Dia 3\b/i }))
     expect(screen.getByTitle('Devocional Dia 3')).toBeInTheDocument()
 
     // Switch to Lista mode
@@ -163,11 +164,11 @@ describe('App', () => {
     render(<App initialManifest={mockManifest} />)
 
     expect(screen.getByTitle('Devocional Dia 3')).toBeInTheDocument()
-    expect(document.title).toBe('Dia 3 (06/08) • Central de Devocionais')
+    expect(document.title).toBe('God Provider Church - Dia 3 (06/08)')
 
     await user.click(screen.getByRole('button', { name: 'Próximo' }))
     expect(window.location.hash).toBe('#/dia/4')
-    expect(document.title).toBe('Dia 4 (07/08) • Central de Devocionais')
+    expect(document.title).toBe('God Provider Church - Dia 4 (07/08)')
     expect(
       screen.getByText('Texto HTML não disponível para o Dia 4'),
     ).toBeInTheDocument()
