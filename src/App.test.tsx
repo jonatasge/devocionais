@@ -101,9 +101,18 @@ describe('App', () => {
     expect(screen.getByRole('button', { name: /Dia 5/i })).toBeInTheDocument()
   })
 
-  it('collapses and expands the menu using the sidebar close and floating open buttons', async () => {
+  it('navigates between days with Anterior/Próximo and toggles menu from header', async () => {
     const user = userEvent.setup()
     render(<App initialManifest={mockManifest} />)
+
+    const prevButton = screen.getByRole('button', { name: 'Anterior' })
+    const nextButton = screen.getByRole('button', { name: 'Próximo' })
+
+    expect(prevButton).toBeDisabled()
+    await user.click(nextButton)
+    expect(
+      screen.getByRole('heading', { level: 2, name: /Dia 2/i }),
+    ).toBeInTheDocument()
 
     const closeButton = screen.getByRole('button', {
       name: 'Fechar lista de dias',
@@ -114,10 +123,10 @@ describe('App', () => {
 
     await user.click(closeButton)
 
-    const expandButton = screen.getByRole('button', { name: 'Abrir menu' })
-    expect(expandButton).toHaveAttribute('aria-expanded', 'false')
+    const openButton = screen.getByRole('button', { name: 'Abrir menu' })
+    expect(openButton).toHaveAttribute('aria-expanded', 'false')
 
-    await user.click(expandButton)
+    await user.click(openButton)
     expect(
       screen.queryByRole('button', { name: 'Abrir menu' }),
     ).not.toBeInTheDocument()

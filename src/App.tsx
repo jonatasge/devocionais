@@ -103,19 +103,13 @@ export function App({ initialManifest }: AppProps) {
         onSearchChange={setSearch}
       />
 
-      <DayViewer day={selectedDay} />
-
-      {!isMenuOpen && (
-        <button
-          type="button"
-          className={styles.floatingMenuButton}
-          aria-label="Abrir menu"
-          aria-expanded={false}
-          onClick={() => setIsMenuOpen(true)}
-        >
-          ☰ Dia {selectedDay.day}
-        </button>
-      )}
+      <DayViewer
+        day={selectedDay}
+        totalDays={days.length}
+        isMenuOpen={isMenuOpen}
+        onOpenMenu={() => setIsMenuOpen(true)}
+        onSelectDay={handleSelectDay}
+      />
     </div>
   )
 }

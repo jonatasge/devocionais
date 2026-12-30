@@ -1,25 +1,97 @@
-import type { DevotionalDay } from '../types/devotional'
-import { hasAnyContent, resolveAssetPath } from '../utils/devotionals'
+import type { DayStatus, DevotionalDay } from '../types/devotional'
+import {
+  formatDayDate,
+  getDayStatus,
+  hasAnyContent,
+  resolveAssetPath,
+} from '../utils/devotionals'
 import styles from './DayViewer.module.css'
 
 interface DayViewerProps {
   day: DevotionalDay
+  totalDays: number
+  isMenuOpen: boolean
+  onOpenMenu: () => void
+  onSelectDay: (day: number) => void
 }
 
-export function DayViewer({ day }: DayViewerProps) {
+const STATUS_LABELS: Record<DayStatus, string> = {
+  complete: 'Texto e Áudio',
+  'html-only': 'Apenas Texto',
+  'audio-only': 'Apenas Áudio',
+  missing: 'Sem arquivos',
+}
+
+const STATUS_CLASS: Record<DayStatus, string> = {
+  complete: styles.statusComplete,
+  'html-only': styles.statusHtmlOnly,
+  'audio-only': styles.statusAudioOnly,
+  missing: styles.statusMissing,
+}
+
+export function DayViewer({
+  day,
+  totalDays,
+  isMenuOpen,
+  onOpenMenu,
+  onSelectDay,
+}: DayViewerProps) {
+  const status = getDayStatus(day)
   const hasContent = hasAnyContent(day)
 
   return (
     <main className={styles.viewer}>
+      <header className={styles.header}>
+        <div className={styles.headerInfo}>
+          {!isMenuOpen && (
+            <button
+              type="button"
+              className={styles.menuButton}
+              aria-label="Abrir menu"
+              aria-expanded={false}
+              onClick={onOpenMenu}
+            >
+              ☰ Menu
+            </button>
+          )}
+          <h2 className={styles.dayHeading}>
+            Dia {day.day}{' '}
+            <span className={styles.dayDate}>({formatDayDate(day.day)})</span>
+          </h2>
+          <span className={`${styles.statusBadge} ${STATUS_CLASS[status]}`}>
+            {STATUS_LABELS[status]}
+          </span>
+        </div>
+
+        <div className={styles.navButtons}>
+          <button
+            type="button"
+            className={styles.navButton}
+            disabled={day.day <= 1}
+            onClick={() => onSelectDay(day.day - 1)}
+          >
+            Anterior
+          </button>
+          <button
+            type="button"
+            className={styles.navButton}
+            disabled={day.day >= totalDays}
+            onClick={() => onSelectDay(day.day + 1)}
+          >
+            Próximo
+          </button>
+        </div>
+      </header>
+
       <div className={styles.content}>
         {!hasContent ? (
           <section
             className={styles.emptyState}
             aria-label={`Dia ${day.day} sem arquivos`}
           >
-            <h2 className={styles.emptyTitle}>
+            <h3 className={styles.emptyTitle}>
               Nenhum arquivo disponível para o Dia {day.day}
-            </h2>
+            </h3>
             <p className={styles.emptyDescription}>
               Este dia está reservado na lista e será preenchido assim que os
               arquivos faltantes forem adicionados ao projeto.
@@ -33,7 +105,7 @@ export function DayViewer({ day }: DayViewerProps) {
                 aria-label="Áudio do devocional"
               >
                 <div className={styles.sectionHeader}>
-                  <h2 className={styles.sectionTitle}>Áudio Devocional</h2>
+                  <h3 className={styles.sectionTitle}>Áudio Devocional</h3>
                   {day.audioFileName && (
                     <span className={styles.fileName}>{day.audioFileName}</span>
                   )}
@@ -64,9 +136,9 @@ export function DayViewer({ day }: DayViewerProps) {
               </section>
             ) : (
               <section className={styles.emptyState}>
-                <h2 className={styles.emptyTitle}>
+                <h3 className={styles.emptyTitle}>
                   Texto HTML não disponível para o Dia {day.day}
-                </h2>
+                </h3>
                 <p className={styles.emptyDescription}>
                   Apenas o áudio foi encontrado para este dia. O arquivo HTML
                   poderá ser adicionado depois.

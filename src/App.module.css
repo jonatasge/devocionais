@@ -7,31 +7,6 @@
   background: #f8fafc;
 }
 
-.floatingMenuButton {
-  position: fixed;
-  top: 16px;
-  left: 16px;
-  z-index: 50;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 14px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 999px;
-  background: #0f172a;
-  color: #ffffff;
-  font-size: 0.85rem;
-  font-weight: 600;
-  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.28);
-  cursor: pointer;
-  transition: transform 0.15s ease, background-color 0.15s ease;
-}
-
-.floatingMenuButton:hover {
-  background: #1e293b;
-  transform: translateY(-1px);
-}
-
 .backdrop {
   display: none;
 }
@@ -41,12 +16,6 @@
     flex-direction: column;
     height: 100dvh;
     overflow: hidden;
-  }
-
-  .floatingMenuButton {
-    top: 12px;
-    left: 12px;
-    padding: 9px 13px;
   }
 
   .backdrop {
