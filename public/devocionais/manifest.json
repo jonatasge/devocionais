@@ -1033,16 +1033,16 @@
     {
       "day": 148,
       "htmlPath": "/devocionais/html/dia-148.html",
-      "audioPath": null,
+      "audioPath": "/devocionais/audio/dia-148.mp3",
       "htmlFileName": "dia-148.html",
-      "audioFileName": null
+      "audioFileName": "Dia-148 Áudio devocional.mp3.mpeg"
     },
     {
       "day": 149,
       "htmlPath": "/devocionais/html/dia-149.html",
-      "audioPath": "/devocionais/audio/dia-149.mp3",
+      "audioPath": null,
       "htmlFileName": "dia-149.html",
-      "audioFileName": "Dia-149 Áudio devocional .mp3.mpeg"
+      "audioFileName": null
     }
   ]
 }
