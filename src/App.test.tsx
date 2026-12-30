@@ -101,24 +101,29 @@ describe('App', () => {
     expect(screen.getByRole('button', { name: /Dia 5/i })).toBeInTheDocument()
   })
 
-  it('collapses and expands the menu using the floating button', async () => {
+  it('collapses and expands the menu using the sidebar close and floating open buttons', async () => {
     const user = userEvent.setup()
     render(<App initialManifest={mockManifest} />)
 
-    const collapseButton = screen.getByRole('button', {
-      name: 'Recolher menu',
+    const closeButton = screen.getByRole('button', {
+      name: 'Fechar lista de dias',
     })
-    expect(collapseButton).toHaveAttribute('aria-expanded', 'true')
+    expect(
+      screen.queryByRole('button', { name: 'Abrir menu' }),
+    ).not.toBeInTheDocument()
 
-    await user.click(collapseButton)
+    await user.click(closeButton)
 
     const expandButton = screen.getByRole('button', { name: 'Abrir menu' })
     expect(expandButton).toHaveAttribute('aria-expanded', 'false')
 
     await user.click(expandButton)
     expect(
-      screen.getByRole('button', { name: 'Recolher menu' }),
-    ).toHaveAttribute('aria-expanded', 'true')
+      screen.queryByRole('button', { name: 'Abrir menu' }),
+    ).not.toBeInTheDocument()
+    expect(
+      screen.getByRole('button', { name: 'Fechar lista de dias' }),
+    ).toBeInTheDocument()
   })
 
   it('displays weekly calendar with Mon-Sun dates and week audio chips', async () => {

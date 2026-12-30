@@ -9,13 +9,13 @@
 
 .floatingMenuButton {
   position: fixed;
-  right: 20px;
-  bottom: 20px;
+  top: 16px;
+  left: 16px;
   z-index: 50;
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 11px 16px;
+  padding: 10px 14px;
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 999px;
   background: #0f172a;
@@ -44,9 +44,9 @@
   }
 
   .floatingMenuButton {
-    right: 16px;
-    bottom: 16px;
-    padding: 11px 15px;
+    top: 12px;
+    left: 12px;
+    padding: 9px 13px;
   }
 
   .backdrop {

@@ -105,15 +105,17 @@ export function App({ initialManifest }: AppProps) {
 
       <DayViewer day={selectedDay} />
 
-      <button
-        type="button"
-        className={styles.floatingMenuButton}
-        aria-label={isMenuOpen ? 'Recolher menu' : 'Abrir menu'}
-        aria-expanded={isMenuOpen}
-        onClick={() => setIsMenuOpen((prev) => !prev)}
-      >
-        {isMenuOpen ? '✕ Recolher menu' : `☰ Dia ${selectedDay.day}`}
-      </button>
+      {!isMenuOpen && (
+        <button
+          type="button"
+          className={styles.floatingMenuButton}
+          aria-label="Abrir menu"
+          aria-expanded={false}
+          onClick={() => setIsMenuOpen(true)}
+        >
+          ☰ Dia {selectedDay.day}
+        </button>
+      )}
     </div>
   )
 }

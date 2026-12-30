@@ -30,7 +30,22 @@
 }
 
 .closeButton {
-  display: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 1rem;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.closeButton:hover {
+  background: #f1f5f9;
 }
 
 .title {
@@ -420,20 +435,6 @@
 
   .header {
     padding: 14px 16px 12px;
-  }
-
-  .closeButton {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 32px;
-    height: 32px;
-    border: 1px solid #cbd5e1;
-    border-radius: 8px;
-    background: #ffffff;
-    color: #0f172a;
-    font-size: 1rem;
-    cursor: pointer;
   }
 
   .controls {
