@@ -36,7 +36,7 @@
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 12px;
 }
 
 .brandLogo {
@@ -182,6 +182,10 @@
     flex: 1;
     min-width: 0;
     flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .brand {
     gap: 8px;
   }
 
