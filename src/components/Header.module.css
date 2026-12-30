@@ -185,8 +185,13 @@
     gap: 8px;
   }
 
+  .brandText,
+  .dayHeading,
+  .dayDate {
+    font-size: 12px;
+  }
+
   .dayHeading {
-    font-size: 14px;
     white-space: nowrap;
   }
 
