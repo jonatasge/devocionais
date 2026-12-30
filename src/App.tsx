@@ -16,7 +16,12 @@ import {
   resolveAssetPath,
 } from './utils/devotionals'
 import { buildDayHash, parseDayFromHash } from './utils/routing'
-import { loadCompletedDays, saveCompletedDays } from './utils/storage'
+import {
+  loadCompletedDays,
+  loadMenuOpenPreference,
+  saveCompletedDays,
+  saveMenuOpenPreference,
+} from './utils/storage'
 
 const DEFAULT_TOTAL_DAYS = 149
 const MOBILE_BREAKPOINT = 768
@@ -37,9 +42,13 @@ export function App({ initialManifest }: AppProps) {
   })
   const [filter, setFilter] = useState<DevotionalFilter>('all')
   const [search, setSearch] = useState<string>('')
-  const [isMenuOpen, setIsMenuOpen] = useState<boolean>(() =>
-    typeof window !== 'undefined' ? window.innerWidth > MOBILE_BREAKPOINT : true,
-  )
+  const [isMenuOpen, setIsMenuOpen] = useState<boolean>(() => {
+    const defaultOpen =
+      typeof window !== 'undefined'
+        ? window.innerWidth > MOBILE_BREAKPOINT
+        : true
+    return loadMenuOpenPreference(defaultOpen)
+  })
   const [completedDays, setCompletedDays] = useState<Set<number>>(() =>
     loadCompletedDays(),
   )
@@ -104,6 +113,15 @@ export function App({ initialManifest }: AppProps) {
     document.title = `God Provider Church - Dia ${selectedDay.day} (${formatDayDate(selectedDay.day)})`
   }, [selectedDay.day])
 
+  const updateMenuOpen = (nextOrUpdater: boolean | ((prev: boolean) => boolean)) => {
+    setIsMenuOpen((prev) => {
+      const next =
+        typeof nextOrUpdater === 'function' ? nextOrUpdater(prev) : nextOrUpdater
+      saveMenuOpenPreference(next)
+      return next
+    })
+  }
+
   const handleSelectDay = (day: number) => {
     setSelectedDayNumber(day)
     if (typeof window !== 'undefined') {
@@ -112,7 +130,7 @@ export function App({ initialManifest }: AppProps) {
         window.location.hash = targetHash
       }
       if (window.innerWidth <= MOBILE_BREAKPOINT) {
-        setIsMenuOpen(false)
+        updateMenuOpen(false)
       }
     }
   }
@@ -138,7 +156,7 @@ export function App({ initialManifest }: AppProps) {
         isMenuOpen={isMenuOpen}
         isCompleted={completedDays.has(selectedDay.day)}
         onToggleCompleted={() => handleToggleCompleted(selectedDay.day)}
-        onToggleMenu={() => setIsMenuOpen((prev) => !prev)}
+        onToggleMenu={() => updateMenuOpen((prev) => !prev)}
         onSelectDay={handleSelectDay}
       />
 
@@ -148,7 +166,7 @@ export function App({ initialManifest }: AppProps) {
             type="button"
             className={styles.backdrop}
             aria-label="Fechar fundo do menu"
-            onClick={() => setIsMenuOpen(false)}
+            onClick={() => updateMenuOpen(false)}
           />
         )}
 

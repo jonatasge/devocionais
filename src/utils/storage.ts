@@ -1,4 +1,8 @@
+import type { SidebarViewMode } from '../types/devotional'
+
 const COMPLETED_STORAGE_KEY = 'devocionais:completed'
+const MENU_OPEN_STORAGE_KEY = 'devocionais:menuOpen'
+const VIEW_MODE_STORAGE_KEY = 'devocionais:viewMode'
 
 export function loadCompletedDays(): Set<number> {
   if (typeof window === 'undefined') return new Set()
@@ -27,6 +31,53 @@ export function saveCompletedDays(days: Set<number>): void {
   try {
     const sorted = [...days].sort((a, b) => a - b)
     window.localStorage.setItem(COMPLETED_STORAGE_KEY, JSON.stringify(sorted))
+  } catch {
+    // Ignore storage quota or private-mode errors
+  }
+}
+
+export function loadMenuOpenPreference(fallback: boolean): boolean {
+  if (typeof window === 'undefined') return fallback
+
+  try {
+    const raw = window.localStorage.getItem(MENU_OPEN_STORAGE_KEY)
+    if (raw === 'true') return true
+    if (raw === 'false') return false
+    return fallback
+  } catch {
+    return fallback
+  }
+}
+
+export function saveMenuOpenPreference(isOpen: boolean): void {
+  if (typeof window === 'undefined') return
+
+  try {
+    window.localStorage.setItem(MENU_OPEN_STORAGE_KEY, String(isOpen))
+  } catch {
+    // Ignore storage quota or private-mode errors
+  }
+}
+
+export function loadViewModePreference(
+  fallback: SidebarViewMode = 'weeks',
+): SidebarViewMode {
+  if (typeof window === 'undefined') return fallback
+
+  try {
+    const raw = window.localStorage.getItem(VIEW_MODE_STORAGE_KEY)
+    if (raw === 'weeks' || raw === 'list') return raw
+    return fallback
+  } catch {
+    return fallback
+  }
+}
+
+export function saveViewModePreference(mode: SidebarViewMode): void {
+  if (typeof window === 'undefined') return
+
+  try {
+    window.localStorage.setItem(VIEW_MODE_STORAGE_KEY, mode)
   } catch {
     // Ignore storage quota or private-mode errors
   }

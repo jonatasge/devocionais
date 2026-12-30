@@ -237,4 +237,27 @@ describe('App', () => {
     ).toBeInTheDocument()
     expect(window.location.hash).toBe('#/dia/5')
   })
+
+  it('persists menu open/closed and view mode preferences in localStorage', async () => {
+    const user = userEvent.setup()
+    const { unmount } = render(<App initialManifest={mockManifest} />)
+
+    await user.click(screen.getByRole('button', { name: 'Lista' }))
+    await user.click(screen.getByRole('button', { name: 'Recolher menu' }))
+
+    expect(window.localStorage.getItem('devocionais:viewMode')).toBe('list')
+    expect(window.localStorage.getItem('devocionais:menuOpen')).toBe('false')
+
+    unmount()
+    render(<App initialManifest={mockManifest} />)
+
+    expect(screen.getByRole('button', { name: 'Abrir menu' })).toHaveAttribute(
+      'aria-expanded',
+      'false',
+    )
+    expect(screen.getByRole('button', { name: 'Lista' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    )
+  })
 })

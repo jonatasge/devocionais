@@ -13,6 +13,10 @@ import {
   groupDaysByWeek,
 } from '../utils/devotionals'
 import { CheckIcon } from './CheckIcon'
+import {
+  loadViewModePreference,
+  saveViewModePreference,
+} from '../utils/storage'
 import styles from './Sidebar.module.css'
 
 interface SidebarProps {
@@ -48,7 +52,14 @@ export function Sidebar({
   onFilterChange,
   onSearchChange,
 }: SidebarProps) {
-  const [viewMode, setViewMode] = useState<SidebarViewMode>('weeks')
+  const [viewMode, setViewMode] = useState<SidebarViewMode>(() =>
+    loadViewModePreference('weeks'),
+  )
+
+  const handleViewModeChange = (mode: SidebarViewMode) => {
+    setViewMode(mode)
+    saveViewModePreference(mode)
+  }
   const weeksContainerRef = useRef<HTMLDivElement | null>(null)
   const listContainerRef = useRef<HTMLUListElement | null>(null)
 
@@ -114,7 +125,7 @@ export function Sidebar({
                 viewMode === 'weeks' ? styles.viewButtonActive : ''
               }`}
               aria-pressed={viewMode === 'weeks'}
-              onClick={() => setViewMode('weeks')}
+              onClick={() => handleViewModeChange('weeks')}
             >
               Semanas
             </button>
@@ -124,7 +135,7 @@ export function Sidebar({
                 viewMode === 'list' ? styles.viewButtonActive : ''
               }`}
               aria-pressed={viewMode === 'list'}
-              onClick={() => setViewMode('list')}
+              onClick={() => handleViewModeChange('list')}
             >
               Lista
             </button>
