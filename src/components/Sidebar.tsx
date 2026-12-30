@@ -79,9 +79,30 @@ export function Sidebar({
       aria-label="Lista de devocionais"
     >
       <div className={styles.header}>
-        <p className={styles.subtitle}>
-          {stats.total} dias cadastrados · {completedDays.size} concluídos
-        </p>
+        <div className={styles.progressRow}>
+          <div
+            className={styles.progressTrack}
+            role="progressbar"
+            aria-label={`Progresso: ${completedDays.size} de ${stats.total} dias concluídos`}
+            aria-valuenow={completedDays.size}
+            aria-valuemin={0}
+            aria-valuemax={stats.total}
+          >
+            <div
+              className={styles.progressFill}
+              style={{
+                width: `${
+                  stats.total > 0
+                    ? Math.round((completedDays.size / stats.total) * 100)
+                    : 0
+                }%`,
+              }}
+            />
+          </div>
+          <span className={styles.progressCount}>
+            {completedDays.size}/{stats.total}
+          </span>
+        </div>
       </div>
 
       <div className={styles.controls}>

@@ -213,7 +213,10 @@ describe('App', () => {
     expect(
       screen.getByRole('button', { name: 'Concluído' }),
     ).toHaveAttribute('aria-pressed', 'true')
-    expect(screen.getByText(/1 concluídos/i)).toBeInTheDocument()
+    expect(screen.getByRole('progressbar')).toHaveAttribute(
+      'aria-valuenow',
+      '1',
+    )
     expect(window.localStorage.getItem('devocionais:completed')).toBe('[1]')
 
     unmount()
