@@ -128,7 +128,7 @@ export function Header({
         </button>
         <button
           type="button"
-          className={styles.navButton}
+          className={`${styles.navButton} ${styles.navButtonPrev}`}
           aria-label="Anterior"
           disabled={day.day <= 1}
           onClick={() => onSelectDay(day.day - 1)}
@@ -150,7 +150,7 @@ export function Header({
         </button>
         <button
           type="button"
-          className={styles.navButton}
+          className={`${styles.navButton} ${styles.navButtonNext}`}
           aria-label="Próximo"
           disabled={day.day >= totalDays}
           onClick={() => onSelectDay(day.day + 1)}

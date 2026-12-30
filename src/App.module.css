@@ -21,6 +21,10 @@
 }
 
 @media (max-width: 768px) {
+  .workspace {
+    padding-bottom: calc(53px + env(safe-area-inset-bottom));
+  }
+
   .backdrop {
     position: absolute;
     inset: 0;

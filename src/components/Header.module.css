@@ -68,14 +68,14 @@
   align-items: baseline;
   gap: 6px;
   margin: 0;
-  font-size: 1.05rem;
+  font-size: 14px;
   line-height: 1;
   font-weight: 700;
   color: #0f172a;
 }
 
 .dayDate {
-  font-size: 0.9rem;
+  font-size: 14px;
   line-height: 1;
   font-weight: 500;
   color: #64748b;
@@ -173,7 +173,7 @@
   .header {
     flex-direction: row;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-start;
     gap: 8px;
     padding: 10px 12px;
   }
@@ -181,34 +181,51 @@
   .headerInfo {
     flex: 1;
     min-width: 0;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     gap: 8px;
   }
 
   .dayHeading {
-    font-size: 1rem;
+    font-size: 14px;
     white-space: nowrap;
   }
 
-  .brandText,
-  .separator,
   .statusBadge,
   .buttonLabel {
     display: none;
   }
 
   .navButtons {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    width: auto;
-    flex-shrink: 0;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 25;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+    padding: 6px 12px calc(6px + env(safe-area-inset-bottom));
+    background: #ffffff;
+    border-top: 1px solid #e2e8f0;
+  }
+
+  .navButtonPrev {
+    order: 1;
+  }
+
+  .completeButton {
+    order: 2;
+  }
+
+  .navButtonNext {
+    order: 3;
   }
 
   .completeButton,
   .navButton {
-    padding: 7px;
-    min-width: 34px;
-    height: 34px;
+    border: none;
+    padding: 8px;
+    min-width: 0;
+    height: 40px;
   }
 }
