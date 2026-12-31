@@ -1,4 +1,6 @@
-const CACHE_NAME = 'gp-devocionais-v4'
+const CACHE_NAME = 'gp-devocionais-v5'
+const CONTENT_CACHE_NAME = 'gp-devocionais-content-v1'
+const ACTIVE_CACHES = new Set([CACHE_NAME, CONTENT_CACHE_NAME])
 const APP_SHELL = [
   './',
   './index.html',
@@ -23,7 +25,7 @@ self.addEventListener('activate', (event) => {
       .then((keys) =>
         Promise.all(
           keys
-            .filter((key) => key !== CACHE_NAME)
+            .filter((key) => !ACTIVE_CACHES.has(key))
             .map((key) => caches.delete(key)),
         ),
       )
@@ -43,6 +45,10 @@ self.addEventListener('fetch', (event) => {
   // Let audio streams hit network/browser cache directly to preserve range seeking
   if (url.pathname.includes('/devocionais/audio/')) return
 
+  const targetCacheName = url.pathname.includes('/devocionais/')
+    ? CONTENT_CACHE_NAME
+    : CACHE_NAME
+
   const isNavigationOrManifest =
     request.mode === 'navigate' ||
     url.pathname.endsWith('/devocionais/manifest.json')
@@ -53,18 +59,20 @@ self.addEventListener('fetch', (event) => {
         .then((response) => {
           if (response.ok) {
             const copy = response.clone()
-            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy))
+            caches
+              .open(targetCacheName)
+              .then((cache) => cache.put(request, copy))
           }
           return response
         })
-        .catch(() => caches.match(request)),
+        .catch(() => caches.match(request, { ignoreVary: true })),
     )
     return
   }
 
   event.respondWith(
-    caches.open(CACHE_NAME).then((cache) =>
-      cache.match(request).then((cached) => {
+    caches.open(targetCacheName).then((cache) =>
+      cache.match(request, { ignoreVary: true }).then((cached) => {
         const networkFetch = fetch(request)
           .then((response) => {
             if (response.ok) {
