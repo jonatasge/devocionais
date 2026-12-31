@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { App } from './App'
@@ -265,6 +265,20 @@ describe('App', () => {
     expect(
       screen.getByRole('button', { name: /alternar para semanas/i }),
     ).toBeInTheDocument()
+  })
+
+  it('shows loading indicator while devotional iframe loads and hides it onLoad', () => {
+    render(<App initialManifest={mockManifest} />)
+
+    expect(
+      screen.getByRole('status', { name: 'Carregando Dia 1' }),
+    ).toBeInTheDocument()
+
+    fireEvent.load(screen.getByTitle('Devocional Dia 1'))
+
+    expect(
+      screen.queryByRole('status', { name: 'Carregando Dia 1' }),
+    ).not.toBeInTheDocument()
   })
 
   it('shows empty list under Concluídos filter when nothing is marked completed', async () => {

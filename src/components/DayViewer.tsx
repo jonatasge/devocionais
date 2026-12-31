@@ -69,10 +69,15 @@ export function DayViewer({ day }: DayViewerProps) {
     null,
   )
   const [audioErrorPath, setAudioErrorPath] = useState<string | null>(null)
+  const [loadedIframeKey, setLoadedIframeKey] = useState<string | null>(null)
   const [retryCount, setRetryCount] = useState(0)
 
+  const iframeKey = day.htmlPath ? `${day.htmlPath}-${retryCount}` : null
   const isHtmlOfflineUnavailable = Boolean(
     day.htmlPath && offlineUncachedPath === day.htmlPath,
+  )
+  const isHtmlLoading = Boolean(
+    iframeKey && !isHtmlOfflineUnavailable && loadedIframeKey !== iframeKey,
   )
   const isAudioError = Boolean(day.audioPath && audioErrorPath === day.audioPath)
 
@@ -214,11 +219,28 @@ export function DayViewer({ day }: DayViewerProps) {
                   className={styles.htmlCard}
                   aria-label="Texto do devocional"
                 >
+                  {isHtmlLoading && (
+                    <div
+                      className={styles.loadingOverlay}
+                      role="status"
+                      aria-label={`Carregando Dia ${day.day}`}
+                    >
+                      <span className={styles.spinner} aria-hidden="true" />
+                      <span className={styles.loadingText}>
+                        Carregando devocional...
+                      </span>
+                    </div>
+                  )}
                   <iframe
-                    key={`${day.htmlPath}-${retryCount}`}
+                    key={iframeKey ?? day.htmlPath}
                     className={styles.iframe}
                     title={`Devocional Dia ${day.day}`}
                     src={resolveAssetPath(day.htmlPath)}
+                    onLoad={() => {
+                      if (iframeKey) {
+                        setLoadedIframeKey(iframeKey)
+                      }
+                    }}
                   />
                 </section>
               )
