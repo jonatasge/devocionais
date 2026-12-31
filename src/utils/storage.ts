@@ -1,9 +1,10 @@
-import type { SidebarViewMode } from '../types/devotional'
+import type { SidebarViewMode, ThemeMode } from '../types/devotional'
 
 const COMPLETED_STORAGE_KEY = 'devocionais:completed'
 const MENU_OPEN_STORAGE_KEY = 'devocionais:menuOpen'
 const VIEW_MODE_STORAGE_KEY = 'devocionais:viewMode'
 const AUTH_STORAGE_KEY = 'devocionais:authenticated'
+const THEME_STORAGE_KEY = 'devocionais:theme'
 
 export function loadCompletedDays(): Set<number> {
   if (typeof window === 'undefined') return new Set()
@@ -103,6 +104,36 @@ export function saveAuthState(authenticated: boolean): void {
     } else {
       window.localStorage.removeItem(AUTH_STORAGE_KEY)
     }
+  } catch {
+    // Ignore storage quota or private-mode errors
+  }
+}
+
+export function loadThemePreference(): ThemeMode {
+  if (typeof window === 'undefined') return 'light'
+
+  try {
+    const raw = window.localStorage.getItem(THEME_STORAGE_KEY)
+    if (raw === 'light' || raw === 'dark') return raw
+  } catch {
+    // Ignore storage errors
+  }
+
+  if (
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-color-scheme: dark)').matches
+  ) {
+    return 'dark'
+  }
+
+  return 'light'
+}
+
+export function saveThemePreference(theme: ThemeMode): void {
+  if (typeof window === 'undefined') return
+
+  try {
+    window.localStorage.setItem(THEME_STORAGE_KEY, theme)
   } catch {
     // Ignore storage quota or private-mode errors
   }

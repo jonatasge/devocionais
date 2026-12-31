@@ -8,6 +8,7 @@ import type {
   DevotionalDay,
   DevotionalFilter,
   DevotionalManifest,
+  ThemeMode,
 } from './types/devotional'
 import {
   buildDaysList,
@@ -21,9 +22,11 @@ import {
   loadAuthState,
   loadCompletedDays,
   loadMenuOpenPreference,
+  loadThemePreference,
   saveAuthState,
   saveCompletedDays,
   saveMenuOpenPreference,
+  saveThemePreference,
 } from './utils/storage'
 
 const DEFAULT_TOTAL_DAYS = 149
@@ -59,6 +62,12 @@ export function App({ initialManifest }: AppProps) {
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(() =>
     loadAuthState(),
   )
+  const [theme, setTheme] = useState<ThemeMode>(() => loadThemePreference())
+
+  useEffect(() => {
+    if (typeof document === 'undefined') return
+    document.documentElement.dataset.theme = theme
+  }, [theme])
 
   useEffect(() => {
     if (initialManifest || !isAuthenticated) return
@@ -172,6 +181,14 @@ export function App({ initialManifest }: AppProps) {
     })
   }
 
+  const handleToggleTheme = () => {
+    setTheme((prev) => {
+      const next: ThemeMode = prev === 'dark' ? 'light' : 'dark'
+      saveThemePreference(next)
+      return next
+    })
+  }
+
   if (!isAuthenticated) {
     return (
       <PasswordGate
@@ -191,8 +208,10 @@ export function App({ initialManifest }: AppProps) {
         totalDays={days.length}
         isMenuOpen={isMenuOpen}
         isCompleted={completedDays.has(selectedDay.day)}
+        theme={theme}
         onToggleCompleted={() => handleToggleCompleted(selectedDay.day)}
         onToggleMenu={() => updateMenuOpen((prev) => !prev)}
+        onToggleTheme={handleToggleTheme}
         onSelectDay={handleSelectDay}
       />
 
@@ -221,6 +240,7 @@ export function App({ initialManifest }: AppProps) {
 
         <DayViewer
           day={selectedDay}
+          theme={theme}
           isCompleted={completedDays.has(selectedDay.day)}
           onSetCompleted={(completed) =>
             handleSetCompleted(selectedDay.day, completed)

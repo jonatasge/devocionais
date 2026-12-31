@@ -4,8 +4,8 @@
   justify-content: space-between;
   gap: 12px;
   padding: 12px 20px;
-  background: #ffffff;
-  border-bottom: 1px solid #e2e8f0;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-color);
   flex-shrink: 0;
   z-index: 20;
 }
@@ -17,7 +17,8 @@
   flex-wrap: wrap;
 }
 
-.menuButton {
+.menuButton,
+.themeButton {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -25,11 +26,12 @@
   border: none;
   border-radius: 8px;
   background: transparent;
-  color: #0f172a;
+  color: var(--text-primary);
   cursor: pointer;
 }
 
-.menuButton:hover {
+.menuButton:hover,
+.themeButton:hover {
   opacity: 0.7;
 }
 
@@ -42,7 +44,7 @@
 .brandLogo {
   width: 22px;
   height: 26px;
-  color: #0f172a;
+  color: var(--text-primary);
   flex-shrink: 0;
 }
 
@@ -51,7 +53,7 @@
   font-weight: 700;
   font-size: 14px;
   line-height: 1;
-  color: #0f172a;
+  color: var(--text-primary);
   letter-spacing: 0.02em;
 }
 
@@ -59,7 +61,7 @@
   display: inline-flex;
   align-items: center;
   line-height: 1;
-  color: #94a3b8;
+  color: var(--text-soft);
   font-weight: 600;
 }
 
@@ -71,14 +73,14 @@
   font-size: 14px;
   line-height: 1;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--text-primary);
 }
 
 .dayDate {
   font-size: 14px;
   line-height: 1;
   font-weight: 500;
-  color: #64748b;
+  color: var(--text-soft);
 }
 
 .statusBadge {
@@ -120,10 +122,10 @@
   justify-content: center;
   gap: 6px;
   padding: 7px 14px;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--border-strong);
   border-radius: 8px;
-  background: #ffffff;
-  color: #0f172a;
+  background: var(--bg-surface);
+  color: var(--text-primary);
   font-size: 0.85rem;
   font-weight: 500;
   cursor: pointer;
@@ -131,7 +133,7 @@
 }
 
 .navButton:hover:not(:disabled) {
-  background: #f1f5f9;
+  background: var(--bg-hover);
 }
 
 .navButton:disabled {
@@ -145,10 +147,10 @@
   justify-content: center;
   gap: 6px;
   padding: 7px 12px;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--border-strong);
   border-radius: 8px;
-  background: #ffffff;
-  color: #334155;
+  background: var(--bg-surface);
+  color: var(--text-secondary);
   font-size: 0.84rem;
   font-weight: 600;
   cursor: pointer;
@@ -156,7 +158,7 @@
 }
 
 .completeButton:hover {
-  background: #f1f5f9;
+  background: var(--bg-hover);
 }
 
 .completeButtonActive {
@@ -181,8 +183,13 @@
   .headerInfo {
     flex: 1;
     min-width: 0;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     gap: 8px;
+  }
+
+  .themeButton {
+    margin-left: auto;
+    flex-shrink: 0;
   }
 
   .brand {
@@ -213,9 +220,9 @@
     grid-template-columns: repeat(3, 1fr);
     gap: 8px;
     padding: 6px 10px calc(6px + env(safe-area-inset-bottom));
-    background: #ffffff;
-    border-top: 1px solid #cbd5e1;
-    box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.08);
+    background: var(--bg-surface);
+    border-top: 1px solid var(--border-strong);
+    box-shadow: var(--shadow-bar);
   }
 
   .navButtonPrev {
@@ -224,8 +231,8 @@
 
   .completeButton {
     order: 2;
-    background: #f1f5f9;
-    color: #0f172a;
+    background: var(--bg-hover);
+    color: var(--text-primary);
   }
 
   .completeButtonActive {

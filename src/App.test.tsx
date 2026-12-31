@@ -313,6 +313,37 @@ describe('App', () => {
     expect(window.localStorage.getItem('devocionais:completed')).toBe('[]')
   })
 
+  it('toggles dark mode, persists preference, and styles the devotional iframe', async () => {
+    const user = userEvent.setup()
+    render(<App initialManifest={mockManifest} />)
+
+    const iframe = screen.getByTitle('Devocional Dia 1') as HTMLIFrameElement
+    const doc = document.implementation.createHTMLDocument('Dia 1')
+    Object.defineProperty(iframe, 'contentDocument', {
+      value: doc,
+      configurable: true,
+    })
+    fireEvent.load(iframe)
+
+    expect(document.documentElement.dataset.theme).toBe('light')
+
+    await user.click(
+      screen.getByRole('button', { name: 'Ativar modo escuro' }),
+    )
+
+    expect(document.documentElement.dataset.theme).toBe('dark')
+    expect(window.localStorage.getItem('devocionais:theme')).toBe('dark')
+    expect(doc.getElementById('gp-dark-mode')).not.toBeNull()
+
+    await user.click(
+      screen.getByRole('button', { name: 'Ativar modo claro' }),
+    )
+
+    expect(document.documentElement.dataset.theme).toBe('light')
+    expect(window.localStorage.getItem('devocionais:theme')).toBe('light')
+    expect(doc.getElementById('gp-dark-mode')).toBeNull()
+  })
+
   it('shows empty list under Concluídos filter when nothing is marked completed', async () => {
     const user = userEvent.setup()
     render(<App initialManifest={mockManifest} />)

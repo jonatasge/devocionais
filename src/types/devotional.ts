@@ -4,6 +4,8 @@ export type DevotionalFilter = 'all' | 'completed' | 'pending'
 
 export type SidebarViewMode = 'weeks' | 'list'
 
+export type ThemeMode = 'light' | 'dark'
+
 export interface DevotionalDay {
   day: number
   htmlPath: string | null

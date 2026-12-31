@@ -1,12 +1,30 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import type { DevotionalDay } from '../types/devotional'
+import type { DevotionalDay, ThemeMode } from '../types/devotional'
 import { hasAnyContent, resolveAssetPath } from '../utils/devotionals'
 import styles from './DayViewer.module.css'
 
 interface DayViewerProps {
   day: DevotionalDay
+  theme: ThemeMode
   isCompleted: boolean
   onSetCompleted: (completed: boolean) => void
+}
+
+const DARK_STYLE_ID = 'gp-dark-mode'
+
+function applyIframeTheme(doc: Document, theme: ThemeMode): void {
+  const existing = doc.getElementById(DARK_STYLE_ID)
+  if (theme === 'dark') {
+    if (!existing && doc.head) {
+      const style = doc.createElement('style')
+      style.id = DARK_STYLE_ID
+      style.textContent =
+        ':root{color-scheme:dark}html{filter:invert(0.9) hue-rotate(180deg);background:#0f172a}img,video,picture,svg,.hero{filter:invert(1) hue-rotate(180deg)}'
+      doc.head.appendChild(style)
+    }
+  } else if (existing) {
+    existing.remove()
+  }
 }
 
 async function isUrlCached(relativeOrResolvedUrl: string): Promise<boolean> {
@@ -37,35 +55,35 @@ function OfflineIllustration() {
       fill="none"
       aria-hidden="true"
     >
-      <circle cx="60" cy="60" r="52" fill="#f1f5f9" />
+      <circle cx="60" cy="60" r="52" fill="var(--offline-circle)" />
       <path
         d="M28 52a44 44 0 0 1 64 0"
-        stroke="#94a3b8"
+        stroke="var(--offline-arc)"
         strokeWidth="5"
         strokeLinecap="round"
       />
       <path
         d="M38 63a30 30 0 0 1 44 0"
-        stroke="#94a3b8"
+        stroke="var(--offline-arc)"
         strokeWidth="5"
         strokeLinecap="round"
       />
       <path
         d="M49 74a16 16 0 0 1 22 0"
-        stroke="#94a3b8"
+        stroke="var(--offline-arc)"
         strokeWidth="5"
         strokeLinecap="round"
       />
-      <circle cx="60" cy="84" r="4.5" fill="#94a3b8" />
+      <circle cx="60" cy="84" r="4.5" fill="var(--offline-arc)" />
       <path
         d="M32 34L88 90"
-        stroke="#f1f5f9"
+        stroke="var(--offline-circle)"
         strokeWidth="10"
         strokeLinecap="round"
       />
       <path
         d="M32 34L88 90"
-        stroke="#0f172a"
+        stroke="var(--offline-slash)"
         strokeWidth="5"
         strokeLinecap="round"
       />
@@ -75,6 +93,7 @@ function OfflineIllustration() {
 
 export function DayViewer({
   day,
+  theme,
   isCompleted,
   onSetCompleted,
 }: DayViewerProps) {
@@ -89,10 +108,23 @@ export function DayViewer({
   const iframeRef = useRef<HTMLIFrameElement | null>(null)
   const isCompletedRef = useRef(isCompleted)
   const onSetCompletedRef = useRef(onSetCompleted)
+  const themeRef = useRef(theme)
 
   useEffect(() => {
     onSetCompletedRef.current = onSetCompleted
   }, [onSetCompleted])
+
+  useEffect(() => {
+    themeRef.current = theme
+    try {
+      const doc = iframeRef.current?.contentDocument
+      if (doc) {
+        applyIframeTheme(doc, theme)
+      }
+    } catch {
+      // Ignore cross-origin or detached document access
+    }
+  }, [theme, day.htmlPath])
 
   useEffect(() => {
     isCompletedRef.current = isCompleted
@@ -284,6 +316,7 @@ export function DayViewer({
                       try {
                         const doc = iframeRef.current?.contentDocument
                         if (!doc) return
+                        applyIframeTheme(doc, themeRef.current)
                         doc
                           .querySelectorAll<HTMLInputElement>(
                             'input[data-reading]',
