@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gp-devocionais-v1'
+const CACHE_NAME = 'gp-devocionais-v2'
 const APP_SHELL = [
   './',
   './index.html',
