@@ -122,37 +122,72 @@ export function Sidebar({
       </div>
 
       <div className={styles.controls}>
-        <div className={styles.viewSwitch} role="group" aria-label="Modo de visualização">
+        <div className={styles.searchRow}>
           <button
             type="button"
-            className={`${styles.viewButton} ${
-              viewMode === 'weeks' ? styles.viewButtonActive : ''
-            }`}
-            aria-pressed={viewMode === 'weeks'}
-            onClick={() => handleViewModeChange('weeks')}
+            className={styles.viewToggleButton}
+            aria-label={
+              viewMode === 'weeks'
+                ? 'Visualização em semanas (alternar para lista)'
+                : 'Visualização em lista (alternar para semanas)'
+            }
+            title={
+              viewMode === 'weeks'
+                ? 'Visualização em semanas (alternar para lista)'
+                : 'Visualização em lista (alternar para semanas)'
+            }
+            onClick={() =>
+              handleViewModeChange(viewMode === 'weeks' ? 'list' : 'weeks')
+            }
           >
-            Semanas
+            {viewMode === 'weeks' ? (
+              <svg
+                aria-hidden="true"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+              </svg>
+            ) : (
+              <svg
+                aria-hidden="true"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <line x1="8" y1="6" x2="21" y2="6" />
+                <line x1="8" y1="12" x2="21" y2="12" />
+                <line x1="8" y1="18" x2="21" y2="18" />
+                <line x1="3" y1="6" x2="3.01" y2="6" />
+                <line x1="3" y1="12" x2="3.01" y2="12" />
+                <line x1="3" y1="18" x2="3.01" y2="18" />
+              </svg>
+            )}
           </button>
-          <button
-            type="button"
-            className={`${styles.viewButton} ${
-              viewMode === 'list' ? styles.viewButtonActive : ''
-            }`}
-            aria-pressed={viewMode === 'list'}
-            onClick={() => handleViewModeChange('list')}
-          >
-            Lista
-          </button>
-        </div>
 
-        <input
-          type="search"
-          className={styles.searchInput}
-          placeholder="Buscar dia (ex: 14)..."
-          aria-label="Buscar dia"
-          value={search}
-          onChange={(e) => onSearchChange(e.target.value)}
-        />
+          <input
+            type="search"
+            className={styles.searchInput}
+            placeholder="Buscar dia (ex: 14)..."
+            aria-label="Buscar dia"
+            value={search}
+            onChange={(e) => onSearchChange(e.target.value)}
+          />
+        </div>
         <div className={styles.filterRow} role="group" aria-label="Filtrar dias">
           {FILTER_OPTIONS.map((option) => {
             const isActive = filter === option.value

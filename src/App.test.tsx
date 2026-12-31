@@ -154,7 +154,9 @@ describe('App', () => {
     expect(screen.getByTitle('Devocional Dia 3')).toBeInTheDocument()
 
     // Switch to Lista mode
-    await user.click(screen.getByRole('button', { name: 'Lista' }))
+    await user.click(
+      screen.getByRole('button', { name: /alternar para lista/i }),
+    )
     expect(
       screen.getByRole('button', { name: /Dia 1 \(04\/08\)/i }),
     ).toBeInTheDocument()
@@ -193,7 +195,9 @@ describe('App', () => {
     })
 
     scrollIntoViewMock.mockClear()
-    await user.click(screen.getByRole('button', { name: 'Lista' }))
+    await user.click(
+      screen.getByRole('button', { name: /alternar para lista/i }),
+    )
     expect(scrollIntoViewMock).toHaveBeenCalledWith({
       block: 'nearest',
       behavior: 'smooth',
@@ -243,7 +247,9 @@ describe('App', () => {
     const user = userEvent.setup()
     const { unmount } = render(<App initialManifest={mockManifest} />)
 
-    await user.click(screen.getByRole('button', { name: 'Lista' }))
+    await user.click(
+      screen.getByRole('button', { name: /alternar para lista/i }),
+    )
     await user.click(screen.getByRole('button', { name: 'Recolher menu' }))
 
     expect(window.localStorage.getItem('devocionais:viewMode')).toBe('list')
@@ -256,10 +262,9 @@ describe('App', () => {
       'aria-expanded',
       'false',
     )
-    expect(screen.getByRole('button', { name: 'Lista' })).toHaveAttribute(
-      'aria-pressed',
-      'true',
-    )
+    expect(
+      screen.getByRole('button', { name: /alternar para semanas/i }),
+    ).toBeInTheDocument()
   })
 
   it('shows empty list under Concluídos filter when nothing is marked completed', async () => {
