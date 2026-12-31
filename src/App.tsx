@@ -146,6 +146,19 @@ export function App({ initialManifest }: AppProps) {
     }
   }
 
+  const handleSetCompleted = (day: number, completed: boolean) => {
+    setCompletedDays((prev) => {
+      const next = new Set(prev)
+      if (completed) {
+        next.add(day)
+      } else {
+        next.delete(day)
+      }
+      saveCompletedDays(next)
+      return next
+    })
+  }
+
   const handleToggleCompleted = (day: number) => {
     setCompletedDays((prev) => {
       const next = new Set(prev)
@@ -206,7 +219,13 @@ export function App({ initialManifest }: AppProps) {
           onSearchChange={setSearch}
         />
 
-        <DayViewer day={selectedDay} />
+        <DayViewer
+          day={selectedDay}
+          isCompleted={completedDays.has(selectedDay.day)}
+          onSetCompleted={(completed) =>
+            handleSetCompleted(selectedDay.day, completed)
+          }
+        />
       </div>
     </div>
   )

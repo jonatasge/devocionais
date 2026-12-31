@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react'
+import { act, fireEvent, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { App } from './App'
@@ -279,6 +279,38 @@ describe('App', () => {
     expect(
       screen.queryByRole('status', { name: 'Carregando Dia 1' }),
     ).not.toBeInTheDocument()
+  })
+
+  it('syncs HTML Marcar como lido checkbox bidirectionally with Marcar concluído', async () => {
+    const user = userEvent.setup()
+    render(<App initialManifest={mockManifest} />)
+
+    const iframe = screen.getByTitle('Devocional Dia 1') as HTMLIFrameElement
+    const doc = document.implementation.createHTMLDocument('Dia 1')
+    doc.body.innerHTML =
+      '<input type="checkbox" id="read-1" data-reading="d1"><label for="read-1">Marcar como lido</label>'
+    Object.defineProperty(iframe, 'contentDocument', {
+      value: doc,
+      configurable: true,
+    })
+
+    fireEvent.load(iframe)
+
+    const checkbox = doc.querySelector<HTMLInputElement>('input[data-reading]')!
+    expect(checkbox.checked).toBe(false)
+
+    act(() => {
+      checkbox.checked = true
+      checkbox.dispatchEvent(new Event('change', { bubbles: true }))
+    })
+    expect(
+      screen.getByRole('button', { name: 'Concluído' }),
+    ).toHaveAttribute('aria-pressed', 'true')
+    expect(window.localStorage.getItem('devocionais:completed')).toBe('[1]')
+
+    await user.click(screen.getByRole('button', { name: 'Concluído' }))
+    expect(checkbox.checked).toBe(false)
+    expect(window.localStorage.getItem('devocionais:completed')).toBe('[]')
   })
 
   it('shows empty list under Concluídos filter when nothing is marked completed', async () => {

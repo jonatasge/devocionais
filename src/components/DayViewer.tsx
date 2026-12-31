@@ -5,6 +5,8 @@ import styles from './DayViewer.module.css'
 
 interface DayViewerProps {
   day: DevotionalDay
+  isCompleted: boolean
+  onSetCompleted: (completed: boolean) => void
 }
 
 async function isUrlCached(relativeOrResolvedUrl: string): Promise<boolean> {
@@ -71,7 +73,11 @@ function OfflineIllustration() {
   )
 }
 
-export function DayViewer({ day }: DayViewerProps) {
+export function DayViewer({
+  day,
+  isCompleted,
+  onSetCompleted,
+}: DayViewerProps) {
   const hasContent = hasAnyContent(day)
   const [offlineUncachedPath, setOfflineUncachedPath] = useState<string | null>(
     null,
@@ -80,6 +86,28 @@ export function DayViewer({ day }: DayViewerProps) {
   const [loadedIframeKey, setLoadedIframeKey] = useState<string | null>(null)
   const [retryCount, setRetryCount] = useState(0)
   const loadedIframeKeyRef = useRef<string | null>(null)
+  const iframeRef = useRef<HTMLIFrameElement | null>(null)
+  const isCompletedRef = useRef(isCompleted)
+  const onSetCompletedRef = useRef(onSetCompleted)
+
+  useEffect(() => {
+    onSetCompletedRef.current = onSetCompleted
+  }, [onSetCompleted])
+
+  useEffect(() => {
+    isCompletedRef.current = isCompleted
+    try {
+      const doc = iframeRef.current?.contentDocument
+      if (!doc) return
+      doc
+        .querySelectorAll<HTMLInputElement>('input[data-reading]')
+        .forEach((cb) => {
+          cb.checked = isCompleted
+        })
+    } catch {
+      // Ignore cross-origin or detached document access
+    }
+  }, [isCompleted, day.htmlPath])
 
   const iframeKey = day.htmlPath ? `${day.htmlPath}-${retryCount}` : null
   const isHtmlOfflineUnavailable = Boolean(
@@ -243,6 +271,7 @@ export function DayViewer({ day }: DayViewerProps) {
                     </div>
                   )}
                   <iframe
+                    ref={iframeRef}
                     key={iframeKey ?? day.htmlPath}
                     className={styles.iframe}
                     title={`Devocional Dia ${day.day}`}
@@ -251,6 +280,25 @@ export function DayViewer({ day }: DayViewerProps) {
                       if (iframeKey) {
                         loadedIframeKeyRef.current = iframeKey
                         setLoadedIframeKey(iframeKey)
+                      }
+                      try {
+                        const doc = iframeRef.current?.contentDocument
+                        if (!doc) return
+                        doc
+                          .querySelectorAll<HTMLInputElement>(
+                            'input[data-reading]',
+                          )
+                          .forEach((cb) => {
+                            cb.checked = isCompletedRef.current
+                            if (cb.dataset.gpSynced !== 'true') {
+                              cb.dataset.gpSynced = 'true'
+                              cb.addEventListener('change', () => {
+                                onSetCompletedRef.current(cb.checked)
+                              })
+                            }
+                          })
+                      } catch {
+                        // Ignore cross-origin or detached document access
                       }
                     }}
                   />
