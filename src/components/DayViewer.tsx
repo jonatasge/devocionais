@@ -67,8 +67,9 @@ export function DayViewer({ day }: DayViewerProps) {
   const hasContent = hasAnyContent(day)
   const [isHtmlOfflineUnavailable, setIsHtmlOfflineUnavailable] =
     useState(false)
-  const [isAudioError, setIsAudioError] = useState(false)
+  const [audioErrorPath, setAudioErrorPath] = useState<string | null>(null)
   const [retryCount, setRetryCount] = useState(0)
+  const isAudioError = Boolean(day.audioPath && audioErrorPath === day.audioPath)
 
   const checkHtmlAvailability = useCallback(async () => {
     if (!day.htmlPath) {
@@ -86,14 +87,13 @@ export function DayViewer({ day }: DayViewerProps) {
   }, [day.htmlPath])
 
   useEffect(() => {
-    setIsAudioError(false)
     void checkHtmlAvailability()
 
     if (typeof window === 'undefined') return
 
     const handleOnline = () => {
       setIsHtmlOfflineUnavailable(false)
-      setIsAudioError(false)
+      setAudioErrorPath(null)
       setRetryCount((prev) => prev + 1)
     }
 
@@ -111,7 +111,7 @@ export function DayViewer({ day }: DayViewerProps) {
 
   const handleRetry = () => {
     setRetryCount((prev) => prev + 1)
-    setIsAudioError(false)
+    setAudioErrorPath(null)
     void checkHtmlAvailability()
   }
 
@@ -149,7 +149,7 @@ export function DayViewer({ day }: DayViewerProps) {
                       typeof navigator !== 'undefined' &&
                       navigator.onLine === false
                     ) {
-                      setIsAudioError(true)
+                      setAudioErrorPath(day.audioPath)
                     }
                   }}
                 >
