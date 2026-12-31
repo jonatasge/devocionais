@@ -87,40 +87,6 @@ export function Sidebar({
       }`}
       aria-label="Lista de devocionais"
     >
-      <div className={styles.header}>
-        <div className={styles.progressRow}>
-          <div
-            className={styles.progressTrack}
-            role="progressbar"
-            aria-label={`Progresso: ${completedDays.size} de ${stats.total} dias concluídos`}
-            aria-valuenow={completedDays.size}
-            aria-valuemin={0}
-            aria-valuemax={stats.total}
-          >
-            <div
-              className={styles.progressFill}
-              style={{
-                width: `${
-                  stats.total > 0
-                    ? Math.round((completedDays.size / stats.total) * 100)
-                    : 0
-                }%`,
-              }}
-            />
-          </div>
-          <span className={styles.progressCount}>
-            {completedDays.size}/{stats.total}
-          </span>
-          <button
-            type="button"
-            className={styles.todayButton}
-            onClick={() => onSelectDay(getTodayDevotionalDay(stats.total))}
-          >
-            Hoje
-          </button>
-        </div>
-      </div>
-
       <div className={styles.controls}>
         <div className={styles.searchRow}>
           <button
@@ -360,6 +326,40 @@ export function Sidebar({
           })}
         </ul>
       )}
+
+      <div className={styles.footer}>
+        <div className={styles.progressRow}>
+          <div
+            className={styles.progressTrack}
+            role="progressbar"
+            aria-label={`Progresso: ${completedDays.size} de ${stats.total} dias concluídos`}
+            aria-valuenow={completedDays.size}
+            aria-valuemin={0}
+            aria-valuemax={stats.total}
+          >
+            <div
+              className={styles.progressFill}
+              style={{
+                width: `${
+                  stats.total > 0
+                    ? Math.round((completedDays.size / stats.total) * 100)
+                    : 0
+                }%`,
+              }}
+            />
+          </div>
+          <span className={styles.progressCount}>
+            {completedDays.size}/{stats.total}
+          </span>
+          <button
+            type="button"
+            className={styles.todayButton}
+            onClick={() => onSelectDay(getTodayDevotionalDay(stats.total))}
+          >
+            Hoje
+          </button>
+        </div>
+      </div>
     </aside>
   )
 }
