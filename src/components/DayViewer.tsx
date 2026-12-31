@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import type { DevotionalDay } from '../types/devotional'
 import { hasAnyContent, resolveAssetPath } from '../utils/devotionals'
 import styles from './DayViewer.module.css'
@@ -17,7 +17,10 @@ async function isUrlCached(relativeOrResolvedUrl: string): Promise<boolean> {
       relativeOrResolvedUrl,
       window.location.href,
     ).toString()
-    const match = await window.caches.match(absoluteUrl)
+    const match = await window.caches.match(absoluteUrl, {
+      ignoreSearch: true,
+      ignoreVary: true,
+    })
     return Boolean(match)
   } catch {
     return false
@@ -71,6 +74,7 @@ export function DayViewer({ day }: DayViewerProps) {
   const [audioErrorPath, setAudioErrorPath] = useState<string | null>(null)
   const [loadedIframeKey, setLoadedIframeKey] = useState<string | null>(null)
   const [retryCount, setRetryCount] = useState(0)
+  const loadedIframeKeyRef = useRef<string | null>(null)
 
   const iframeKey = day.htmlPath ? `${day.htmlPath}-${retryCount}` : null
   const isHtmlOfflineUnavailable = Boolean(
@@ -116,6 +120,9 @@ export function DayViewer({ day }: DayViewerProps) {
     }
 
     const handleOffline = () => {
+      if (iframeKey && loadedIframeKeyRef.current === iframeKey) {
+        return
+      }
       void checkOfflineCache(htmlPath).then((unavailable) => {
         if (!cancelled) {
           setOfflineUncachedPath(unavailable ? htmlPath : null)
@@ -130,7 +137,7 @@ export function DayViewer({ day }: DayViewerProps) {
       window.removeEventListener('online', handleOnline)
       window.removeEventListener('offline', handleOffline)
     }
-  }, [checkOfflineCache, day.htmlPath])
+  }, [checkOfflineCache, day.htmlPath, iframeKey])
 
   const handleRetry = () => {
     setRetryCount((prev) => prev + 1)
@@ -238,6 +245,7 @@ export function DayViewer({ day }: DayViewerProps) {
                     src={resolveAssetPath(day.htmlPath)}
                     onLoad={() => {
                       if (iframeKey) {
+                        loadedIframeKeyRef.current = iframeKey
                         setLoadedIframeKey(iframeKey)
                       }
                     }}

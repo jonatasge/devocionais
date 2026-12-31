@@ -367,4 +367,24 @@ describe('Offline fallback', () => {
       onLineSpy.mockRestore()
     }
   })
+
+  it('keeps already-loaded devotional visible when connection drops', () => {
+    const onLineSpy = vi.spyOn(window.navigator, 'onLine', 'get')
+    onLineSpy.mockReturnValue(true)
+
+    try {
+      render(<App initialManifest={mockManifest} />)
+
+      const iframe = screen.getByTitle('Devocional Dia 1')
+      fireEvent.load(iframe)
+
+      onLineSpy.mockReturnValue(false)
+      window.dispatchEvent(new Event('offline'))
+
+      expect(screen.getByTitle('Devocional Dia 1')).toBeInTheDocument()
+      expect(screen.queryByText('Você está offline')).not.toBeInTheDocument()
+    } finally {
+      onLineSpy.mockRestore()
+    }
+  })
 })
