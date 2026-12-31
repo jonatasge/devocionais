@@ -252,14 +252,12 @@ export function Sidebar({
                         aria-current={isSelected ? 'true' : undefined}
                         onClick={() => onSelectDay(item.day)}
                       >
-                        <span className={styles.cellDay}>
-                          {isCompleted && (
-                            <span className={styles.cellCheck} aria-hidden="true">
-                              <CheckIcon size={11} />
-                            </span>
-                          )}
-                          {item.day}
-                        </span>
+                        {isCompleted && (
+                          <span className={styles.cellCheck} aria-hidden="true">
+                            <CheckIcon size={11} />
+                          </span>
+                        )}
+                        <span className={styles.cellDay}>{item.day}</span>
                         <span className={styles.cellDate}>{dateLabel}</span>
                         <span className={styles.cellDots}>
                           {item.htmlPath && (
