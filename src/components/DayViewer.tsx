@@ -212,14 +212,10 @@ export function DayViewer({ day }: DayViewerProps) {
                   aria-label={`Dia ${day.day} indisponível offline`}
                 >
                   <OfflineIllustration />
-                  <h3 className={styles.offlineTitle}>
-                    Sem conexão com a internet
-                  </h3>
+                  <h3 className={styles.offlineTitle}>Sem internet</h3>
                   <p className={styles.offlineDescription}>
-                    Este devocional ainda não foi aberto neste aparelho.
-                    Conecte-se ao Wi-Fi ou dados móveis para ler — depois de
-                    abrir a primeira vez, ele fica disponível mesmo sem
-                    internet.
+                    Conecte-se à internet para abrir este devocional pela
+                    primeira vez.
                   </p>
                   <button
                     type="button"
