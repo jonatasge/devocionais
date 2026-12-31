@@ -1,6 +1,6 @@
 export type DayStatus = 'complete' | 'html-only' | 'audio-only' | 'missing'
 
-export type DevotionalFilter = 'all' | 'completed' | 'pending' | DayStatus
+export type DevotionalFilter = 'all' | 'completed' | 'pending'
 
 export type SidebarViewMode = 'weeks' | 'list'
 

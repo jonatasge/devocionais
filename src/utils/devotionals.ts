@@ -75,8 +75,6 @@ export function filterDevotionalDays(
       if (completedDays.has(day.day)) {
         return false
       }
-    } else if (filter !== 'all' && getDayStatus(day) !== filter) {
-      return false
     }
 
     if (!normalizedSearch) {

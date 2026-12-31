@@ -93,16 +93,16 @@ describe('App', () => {
     expect(audio).toHaveAttribute('src', '/devocionais/audio/dia-004.mp3')
   })
 
-  it('filters by missing days', async () => {
+  it('filters by pending days', async () => {
     const user = userEvent.setup()
     render(<App initialManifest={mockManifest} />)
 
-    await user.click(screen.getByRole('button', { name: 'Faltantes' }))
+    await user.click(screen.getByRole('button', { name: 'Marcar concluído' }))
+    await user.click(screen.getByRole('button', { name: 'Não concluídos' }))
     expect(
       screen.queryByRole('button', { name: /Dia 1\b/i }),
     ).not.toBeInTheDocument()
     expect(screen.getByRole('button', { name: /Dia 2/i })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: /Dia 5/i })).toBeInTheDocument()
   })
 
   it('navigates between days with Anterior/Próximo and toggles menu from header', async () => {

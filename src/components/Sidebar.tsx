@@ -36,9 +36,6 @@ const FILTER_OPTIONS: Array<{ value: DevotionalFilter; label: string }> = [
   { value: 'all', label: 'Todos' },
   { value: 'pending', label: 'Não concluídos' },
   { value: 'completed', label: 'Concluídos' },
-  { value: 'html-only', label: 'Só texto' },
-  { value: 'audio-only', label: 'Só áudio' },
-  { value: 'missing', label: 'Faltantes' },
 ]
 
 export function Sidebar({

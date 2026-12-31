@@ -72,8 +72,7 @@ describe('devotionals utils', () => {
     expect(days[3].audioPath).toBe('/d.mp3')
   })
 
-  it('filters days by status, completed set, and search term', () => {
-    expect(filterDevotionalDays(sampleDays, 'missing', '')).toHaveLength(1)
+  it('filters days by completed set and search term', () => {
     expect(filterDevotionalDays(sampleDays, 'completed', '', new Set())).toEqual(
       [],
     )
