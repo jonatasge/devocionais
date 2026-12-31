@@ -140,7 +140,8 @@
 .searchInput {
   flex: 1;
   min-width: 0;
-  padding: 8px 12px;
+  height: 36px;
+  padding: 0 12px;
   border: 1px solid #cbd5e1;
   border-radius: 8px;
   font-size: 0.88rem;
