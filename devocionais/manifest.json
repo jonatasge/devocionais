@@ -1,5 +1,5 @@
 {
-  "totalDays": 149,
+  "totalDays": 150,
   "days": [
     {
       "day": 1,
@@ -298,9 +298,9 @@
     {
       "day": 43,
       "htmlPath": "/devocionais/html/dia-043.html",
-      "audioPath": null,
+      "audioPath": "/devocionais/audio/dia-043.mp3",
       "htmlFileName": "dia-43.html",
-      "audioFileName": null
+      "audioFileName": "Dia-43 Audio  Devocional .mp3.mpeg"
     },
     {
       "day": 44,
@@ -318,24 +318,24 @@
     },
     {
       "day": 46,
-      "htmlPath": null,
-      "audioPath": null,
-      "htmlFileName": null,
-      "audioFileName": null
+      "htmlPath": "/devocionais/html/dia-046.html",
+      "audioPath": "/devocionais/audio/dia-046.mp3",
+      "htmlFileName": "dia-46.html",
+      "audioFileName": "Dia-46 Audio devocional .mp3.mpeg"
     },
     {
       "day": 47,
-      "htmlPath": null,
-      "audioPath": null,
-      "htmlFileName": null,
-      "audioFileName": null
+      "htmlPath": "/devocionais/html/dia-047.html",
+      "audioPath": "/devocionais/audio/dia-047.mp3",
+      "htmlFileName": "dia-47.html",
+      "audioFileName": "Dia-47 Audio Devocional .mp3.mpeg"
     },
     {
       "day": 48,
-      "htmlPath": null,
-      "audioPath": null,
-      "htmlFileName": null,
-      "audioFileName": null
+      "htmlPath": "/devocionais/html/dia-048.html",
+      "audioPath": "/devocionais/audio/dia-048.mp3",
+      "htmlFileName": "dia-48.html",
+      "audioFileName": "Dia-48 devocional audio .mp3.mpeg"
     },
     {
       "day": 49,
@@ -346,23 +346,23 @@
     },
     {
       "day": 50,
-      "htmlPath": null,
-      "audioPath": null,
-      "htmlFileName": null,
-      "audioFileName": null
+      "htmlPath": "/devocionais/html/dia-050.html",
+      "audioPath": "/devocionais/audio/dia-050.mp3",
+      "htmlFileName": "dia-50.html",
+      "audioFileName": "Dia-50 audio devocional.mp3.mpeg"
     },
     {
       "day": 51,
       "htmlPath": "/devocionais/html/dia-051.html",
-      "audioPath": null,
+      "audioPath": "/devocionais/audio/dia-051.mp3",
       "htmlFileName": "dia-51.html",
-      "audioFileName": null
+      "audioFileName": "Dia-51 Audio Devocional .mp3.mpeg"
     },
     {
       "day": 52,
-      "htmlPath": null,
+      "htmlPath": "/devocionais/html/dia-052.html",
       "audioPath": "/devocionais/audio/dia-052.mp3",
-      "htmlFileName": null,
+      "htmlFileName": "dia-52.html",
       "audioFileName": "Dia-52 Audio devocional-2.mp3.mpeg"
     },
     {
@@ -732,9 +732,9 @@
     {
       "day": 105,
       "htmlPath": "/devocionais/html/dia-105.html",
-      "audioPath": null,
+      "audioPath": "/devocionais/audio/dia-105.mp3",
       "htmlFileName": "dia-105.html",
-      "audioFileName": null
+      "audioFileName": "Dia-105 audio devocional .mp3.mpeg"
     },
     {
       "day": 106,
@@ -1040,9 +1040,16 @@
     {
       "day": 149,
       "htmlPath": "/devocionais/html/dia-149.html",
-      "audioPath": null,
+      "audioPath": "/devocionais/audio/dia-149.mp3",
       "htmlFileName": "dia-149.html",
-      "audioFileName": null
+      "audioFileName": "Dia-149 Audio devocional .mp3.mpeg"
+    },
+    {
+      "day": 150,
+      "htmlPath": "/devocionais/html/dia-150.html",
+      "audioPath": "/devocionais/audio/dia-150.mp3",
+      "htmlFileName": "dia-150.html",
+      "audioFileName": "Dia- 150 Audio devocional .mp3.mpeg"
     }
   ]
 }
