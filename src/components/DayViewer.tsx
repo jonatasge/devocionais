@@ -31,35 +31,40 @@ function OfflineIllustration() {
   return (
     <svg
       className={styles.offlineIllustration}
-      viewBox="0 0 160 120"
+      viewBox="0 0 120 120"
       fill="none"
       aria-hidden="true"
     >
-      <circle cx="80" cy="60" r="52" fill="#f1f5f9" />
+      <circle cx="60" cy="60" r="52" fill="#f1f5f9" />
       <path
-        d="M52 76h54a16 16 0 0 0 3.2-31.68A24 24 0 0 0 63.2 38.6 19 19 0 0 0 52 76Z"
-        fill="#ffffff"
-        stroke="#cbd5e1"
-        strokeWidth="2.5"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M66 56h28M66 64h20"
+        d="M28 52a44 44 0 0 1 64 0"
         stroke="#94a3b8"
-        strokeWidth="2.5"
-        strokeLinecap="round"
-      />
-      <circle cx="112" cy="78" r="17" fill="#0f172a" />
-      <path
-        d="M105.5 78.5a9.2 9.2 0 0 1 13 0M108.5 82a5 5 0 0 1 7 0"
-        stroke="#ffffff"
-        strokeWidth="2"
+        strokeWidth="5"
         strokeLinecap="round"
       />
       <path
-        d="M104 71l16 14"
-        stroke="#f8fafc"
-        strokeWidth="2.2"
+        d="M38 63a30 30 0 0 1 44 0"
+        stroke="#94a3b8"
+        strokeWidth="5"
+        strokeLinecap="round"
+      />
+      <path
+        d="M49 74a16 16 0 0 1 22 0"
+        stroke="#94a3b8"
+        strokeWidth="5"
+        strokeLinecap="round"
+      />
+      <circle cx="60" cy="84" r="4.5" fill="#94a3b8" />
+      <path
+        d="M32 34L88 90"
+        stroke="#f1f5f9"
+        strokeWidth="10"
+        strokeLinecap="round"
+      />
+      <path
+        d="M32 34L88 90"
+        stroke="#0f172a"
+        strokeWidth="5"
         strokeLinecap="round"
       />
     </svg>
@@ -207,11 +212,14 @@ export function DayViewer({ day }: DayViewerProps) {
                   aria-label={`Dia ${day.day} indisponível offline`}
                 >
                   <OfflineIllustration />
-                  <h3 className={styles.offlineTitle}>Você está offline</h3>
+                  <h3 className={styles.offlineTitle}>
+                    Sem conexão com a internet
+                  </h3>
                   <p className={styles.offlineDescription}>
-                    O devocional do Dia {day.day} ainda não está salvo no cache
-                    deste dispositivo. Conecte-se à internet para carregá-lo —
-                    depois disso, ele ficará disponível offline.
+                    Este devocional ainda não foi aberto neste aparelho.
+                    Conecte-se ao Wi-Fi ou dados móveis para ler — depois de
+                    abrir a primeira vez, ele fica disponível mesmo sem
+                    internet.
                   </p>
                   <button
                     type="button"

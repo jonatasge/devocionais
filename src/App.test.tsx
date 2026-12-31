@@ -350,7 +350,7 @@ describe('Offline fallback', () => {
       render(<App initialManifest={mockManifest} />)
 
       expect(
-        await screen.findByText('Você está offline'),
+        await screen.findByText('Sem conexão com a internet'),
       ).toBeInTheDocument()
       expect(screen.queryByTitle('Devocional Dia 1')).not.toBeInTheDocument()
       expect(
@@ -382,7 +382,9 @@ describe('Offline fallback', () => {
       window.dispatchEvent(new Event('offline'))
 
       expect(screen.getByTitle('Devocional Dia 1')).toBeInTheDocument()
-      expect(screen.queryByText('Você está offline')).not.toBeInTheDocument()
+      expect(
+        screen.queryByText('Sem conexão com a internet'),
+      ).not.toBeInTheDocument()
     } finally {
       onLineSpy.mockRestore()
     }
