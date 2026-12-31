@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import styles from './App.module.css'
 import { DayViewer } from './components/DayViewer'
 import { Header } from './components/Header'
+import { PasswordGate } from './components/PasswordGate'
 import { Sidebar } from './components/Sidebar'
 import type {
   DevotionalDay,
@@ -17,14 +18,17 @@ import {
 } from './utils/devotionals'
 import { buildDayHash, parseDayFromHash } from './utils/routing'
 import {
+  loadAuthState,
   loadCompletedDays,
   loadMenuOpenPreference,
+  saveAuthState,
   saveCompletedDays,
   saveMenuOpenPreference,
 } from './utils/storage'
 
 const DEFAULT_TOTAL_DAYS = 149
 const MOBILE_BREAKPOINT = 768
+const SITE_PASSWORD = 'gpc26'
 
 interface AppProps {
   initialManifest?: DevotionalManifest
@@ -52,9 +56,12 @@ export function App({ initialManifest }: AppProps) {
   const [completedDays, setCompletedDays] = useState<Set<number>>(() =>
     loadCompletedDays(),
   )
+  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(() =>
+    loadAuthState(),
+  )
 
   useEffect(() => {
-    if (initialManifest) return
+    if (initialManifest || !isAuthenticated) return
 
     let cancelled = false
 
@@ -77,10 +84,10 @@ export function App({ initialManifest }: AppProps) {
     return () => {
       cancelled = true
     }
-  }, [initialManifest])
+  }, [initialManifest, isAuthenticated])
 
   useEffect(() => {
-    if (typeof window === 'undefined') return
+    if (typeof window === 'undefined' || !isAuthenticated) return
 
     const syncFromHash = () => {
       const parsed = parseDayFromHash(window.location.hash)
@@ -95,7 +102,7 @@ export function App({ initialManifest }: AppProps) {
 
     window.addEventListener('hashchange', syncFromHash)
     return () => window.removeEventListener('hashchange', syncFromHash)
-  }, [days.length, selectedDayNumber])
+  }, [days.length, isAuthenticated, selectedDayNumber])
 
   const stats = useMemo(() => computeStats(days), [days])
 
@@ -110,8 +117,12 @@ export function App({ initialManifest }: AppProps) {
   )
 
   useEffect(() => {
+    if (!isAuthenticated) {
+      document.title = 'God Provider Church - Acesso'
+      return
+    }
     document.title = `God Provider Church - Dia ${selectedDay.day} (${formatDayDate(selectedDay.day)})`
-  }, [selectedDay.day])
+  }, [isAuthenticated, selectedDay.day])
 
   const updateMenuOpen = (nextOrUpdater: boolean | ((prev: boolean) => boolean)) => {
     setIsMenuOpen((prev) => {
@@ -146,6 +157,18 @@ export function App({ initialManifest }: AppProps) {
       saveCompletedDays(next)
       return next
     })
+  }
+
+  if (!isAuthenticated) {
+    return (
+      <PasswordGate
+        expectedPassword={SITE_PASSWORD}
+        onUnlock={() => {
+          saveAuthState(true)
+          setIsAuthenticated(true)
+        }}
+      />
+    )
   }
 
   return (

@@ -3,6 +3,7 @@ import type { SidebarViewMode } from '../types/devotional'
 const COMPLETED_STORAGE_KEY = 'devocionais:completed'
 const MENU_OPEN_STORAGE_KEY = 'devocionais:menuOpen'
 const VIEW_MODE_STORAGE_KEY = 'devocionais:viewMode'
+const AUTH_STORAGE_KEY = 'devocionais:authenticated'
 
 export function loadCompletedDays(): Set<number> {
   if (typeof window === 'undefined') return new Set()
@@ -78,6 +79,30 @@ export function saveViewModePreference(mode: SidebarViewMode): void {
 
   try {
     window.localStorage.setItem(VIEW_MODE_STORAGE_KEY, mode)
+  } catch {
+    // Ignore storage quota or private-mode errors
+  }
+}
+
+export function loadAuthState(): boolean {
+  if (typeof window === 'undefined') return false
+
+  try {
+    return window.localStorage.getItem(AUTH_STORAGE_KEY) === 'true'
+  } catch {
+    return false
+  }
+}
+
+export function saveAuthState(authenticated: boolean): void {
+  if (typeof window === 'undefined') return
+
+  try {
+    if (authenticated) {
+      window.localStorage.setItem(AUTH_STORAGE_KEY, 'true')
+    } else {
+      window.localStorage.removeItem(AUTH_STORAGE_KEY)
+    }
   } catch {
     // Ignore storage quota or private-mode errors
   }

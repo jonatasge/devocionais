@@ -42,6 +42,7 @@ describe('App', () => {
   beforeEach(() => {
     window.location.hash = ''
     window.localStorage.clear()
+    window.localStorage.setItem('devocionais:authenticated', 'true')
   })
   it('lists all days including missing ones and shows empty state for missing days', async () => {
     const user = userEvent.setup()
@@ -278,5 +279,38 @@ describe('App', () => {
       screen.queryByRole('button', { name: /^Dia 1\b/i }),
     ).not.toBeInTheDocument()
     expect(screen.getByRole('button', { name: /^Dia 2\b/i })).toBeInTheDocument()
+  })
+})
+
+describe('Password gate', () => {
+  beforeEach(() => {
+    window.location.hash = ''
+    window.localStorage.clear()
+  })
+
+  it('requires gpc26 password before showing devotionals and persists unlock', async () => {
+    const user = userEvent.setup()
+    render(<App initialManifest={mockManifest} />)
+
+    expect(screen.queryByTitle('Devocional Dia 1')).not.toBeInTheDocument()
+    expect(document.title).toBe('God Provider Church - Acesso')
+
+    const input = screen.getByLabelText('Senha de acesso')
+    await user.type(input, 'errada')
+    await user.click(screen.getByRole('button', { name: 'Entrar' }))
+
+    expect(
+      screen.getByText('Senha incorreta. Tente novamente.'),
+    ).toBeInTheDocument()
+    expect(screen.queryByTitle('Devocional Dia 1')).not.toBeInTheDocument()
+
+    await user.clear(input)
+    await user.type(input, 'gpc26')
+    await user.click(screen.getByRole('button', { name: 'Entrar' }))
+
+    expect(screen.getByTitle('Devocional Dia 1')).toBeInTheDocument()
+    expect(window.localStorage.getItem('devocionais:authenticated')).toBe(
+      'true',
+    )
   })
 })
