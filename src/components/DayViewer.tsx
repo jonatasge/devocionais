@@ -65,54 +65,78 @@ function OfflineIllustration() {
 
 export function DayViewer({ day }: DayViewerProps) {
   const hasContent = hasAnyContent(day)
-  const [isHtmlOfflineUnavailable, setIsHtmlOfflineUnavailable] =
-    useState(false)
+  const [offlineUncachedPath, setOfflineUncachedPath] = useState<string | null>(
+    null,
+  )
   const [audioErrorPath, setAudioErrorPath] = useState<string | null>(null)
   const [retryCount, setRetryCount] = useState(0)
+
+  const isHtmlOfflineUnavailable = Boolean(
+    day.htmlPath && offlineUncachedPath === day.htmlPath,
+  )
   const isAudioError = Boolean(day.audioPath && audioErrorPath === day.audioPath)
 
-  const checkHtmlAvailability = useCallback(async () => {
-    if (!day.htmlPath) {
-      setIsHtmlOfflineUnavailable(false)
-      return
-    }
-
+  const checkOfflineCache = useCallback(async (htmlPath: string) => {
     if (typeof navigator !== 'undefined' && navigator.onLine === false) {
-      const cached = await isUrlCached(resolveAssetPath(day.htmlPath))
-      setIsHtmlOfflineUnavailable(!cached)
-      return
+      const cached = await isUrlCached(resolveAssetPath(htmlPath))
+      return !cached
     }
-
-    setIsHtmlOfflineUnavailable(false)
-  }, [day.htmlPath])
+    return false
+  }, [])
 
   useEffect(() => {
-    void checkHtmlAvailability()
+    const htmlPath = day.htmlPath
+    if (!htmlPath) return
 
-    if (typeof window === 'undefined') return
+    let cancelled = false
+
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      void checkOfflineCache(htmlPath).then((unavailable) => {
+        if (!cancelled) {
+          setOfflineUncachedPath(unavailable ? htmlPath : null)
+        }
+      })
+    }
+
+    if (typeof window === 'undefined') {
+      return () => {
+        cancelled = true
+      }
+    }
 
     const handleOnline = () => {
-      setIsHtmlOfflineUnavailable(false)
+      setOfflineUncachedPath(null)
       setAudioErrorPath(null)
       setRetryCount((prev) => prev + 1)
     }
 
     const handleOffline = () => {
-      void checkHtmlAvailability()
+      void checkOfflineCache(htmlPath).then((unavailable) => {
+        if (!cancelled) {
+          setOfflineUncachedPath(unavailable ? htmlPath : null)
+        }
+      })
     }
 
     window.addEventListener('online', handleOnline)
     window.addEventListener('offline', handleOffline)
     return () => {
+      cancelled = true
       window.removeEventListener('online', handleOnline)
       window.removeEventListener('offline', handleOffline)
     }
-  }, [checkHtmlAvailability])
+  }, [checkOfflineCache, day.htmlPath])
 
   const handleRetry = () => {
     setRetryCount((prev) => prev + 1)
     setAudioErrorPath(null)
-    void checkHtmlAvailability()
+
+    const htmlPath = day.htmlPath
+    if (!htmlPath) return
+
+    void checkOfflineCache(htmlPath).then((unavailable) => {
+      setOfflineUncachedPath(unavailable ? htmlPath : null)
+    })
   }
 
   return (
