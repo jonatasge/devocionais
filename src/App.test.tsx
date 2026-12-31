@@ -319,3 +319,38 @@ describe('Password gate', () => {
     )
   })
 })
+
+describe('Offline fallback', () => {
+  beforeEach(() => {
+    window.location.hash = ''
+    window.localStorage.clear()
+    window.localStorage.setItem('devocionais:authenticated', 'true')
+  })
+
+  it('shows offline illustration when offline and devotional is not cached, and recovers when online', async () => {
+    const onLineSpy = vi
+      .spyOn(window.navigator, 'onLine', 'get')
+      .mockReturnValue(false)
+
+    try {
+      render(<App initialManifest={mockManifest} />)
+
+      expect(
+        await screen.findByText('Você está offline'),
+      ).toBeInTheDocument()
+      expect(screen.queryByTitle('Devocional Dia 1')).not.toBeInTheDocument()
+      expect(
+        screen.getByRole('button', { name: 'Tentar novamente' }),
+      ).toBeInTheDocument()
+
+      onLineSpy.mockReturnValue(true)
+      window.dispatchEvent(new Event('online'))
+
+      expect(
+        await screen.findByTitle('Devocional Dia 1'),
+      ).toBeInTheDocument()
+    } finally {
+      onLineSpy.mockRestore()
+    }
+  })
+})

@@ -1,3 +1,4 @@
+import { useCallback, useEffect, useState } from 'react'
 import type { DevotionalDay } from '../types/devotional'
 import { hasAnyContent, resolveAssetPath } from '../utils/devotionals'
 import styles from './DayViewer.module.css'
@@ -6,8 +7,113 @@ interface DayViewerProps {
   day: DevotionalDay
 }
 
+async function isUrlCached(relativeOrResolvedUrl: string): Promise<boolean> {
+  if (typeof window === 'undefined' || !('caches' in window)) {
+    return false
+  }
+
+  try {
+    const absoluteUrl = new URL(
+      relativeOrResolvedUrl,
+      window.location.href,
+    ).toString()
+    const match = await window.caches.match(absoluteUrl)
+    return Boolean(match)
+  } catch {
+    return false
+  }
+}
+
+function OfflineIllustration() {
+  return (
+    <svg
+      className={styles.offlineIllustration}
+      viewBox="0 0 160 120"
+      fill="none"
+      aria-hidden="true"
+    >
+      <circle cx="80" cy="60" r="52" fill="#f1f5f9" />
+      <path
+        d="M52 76h54a16 16 0 0 0 3.2-31.68A24 24 0 0 0 63.2 38.6 19 19 0 0 0 52 76Z"
+        fill="#ffffff"
+        stroke="#cbd5e1"
+        strokeWidth="2.5"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M66 56h28M66 64h20"
+        stroke="#94a3b8"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+      />
+      <circle cx="112" cy="78" r="17" fill="#0f172a" />
+      <path
+        d="M105.5 78.5a9.2 9.2 0 0 1 13 0M108.5 82a5 5 0 0 1 7 0"
+        stroke="#ffffff"
+        strokeWidth="2"
+        strokeLinecap="round"
+      />
+      <path
+        d="M104 71l16 14"
+        stroke="#f8fafc"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+      />
+    </svg>
+  )
+}
+
 export function DayViewer({ day }: DayViewerProps) {
   const hasContent = hasAnyContent(day)
+  const [isHtmlOfflineUnavailable, setIsHtmlOfflineUnavailable] =
+    useState(false)
+  const [isAudioError, setIsAudioError] = useState(false)
+  const [retryCount, setRetryCount] = useState(0)
+
+  const checkHtmlAvailability = useCallback(async () => {
+    if (!day.htmlPath) {
+      setIsHtmlOfflineUnavailable(false)
+      return
+    }
+
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      const cached = await isUrlCached(resolveAssetPath(day.htmlPath))
+      setIsHtmlOfflineUnavailable(!cached)
+      return
+    }
+
+    setIsHtmlOfflineUnavailable(false)
+  }, [day.htmlPath])
+
+  useEffect(() => {
+    setIsAudioError(false)
+    void checkHtmlAvailability()
+
+    if (typeof window === 'undefined') return
+
+    const handleOnline = () => {
+      setIsHtmlOfflineUnavailable(false)
+      setIsAudioError(false)
+      setRetryCount((prev) => prev + 1)
+    }
+
+    const handleOffline = () => {
+      void checkHtmlAvailability()
+    }
+
+    window.addEventListener('online', handleOnline)
+    window.addEventListener('offline', handleOffline)
+    return () => {
+      window.removeEventListener('online', handleOnline)
+      window.removeEventListener('offline', handleOffline)
+    }
+  }, [checkHtmlAvailability])
+
+  const handleRetry = () => {
+    setRetryCount((prev) => prev + 1)
+    setIsAudioError(false)
+    void checkHtmlAvailability()
+  }
 
   return (
     <main className={styles.viewer}>
@@ -33,29 +139,65 @@ export function DayViewer({ day }: DayViewerProps) {
                 aria-label="Áudio do devocional"
               >
                 <audio
-                  key={day.audioPath}
+                  key={`${day.audioPath}-${retryCount}`}
                   className={styles.audioPlayer}
                   controls
                   preload="metadata"
                   src={resolveAssetPath(day.audioPath)}
+                  onError={() => {
+                    if (
+                      typeof navigator !== 'undefined' &&
+                      navigator.onLine === false
+                    ) {
+                      setIsAudioError(true)
+                    }
+                  }}
                 >
                   Seu navegador não suporta a reprodução de áudio.
                 </audio>
+                {isAudioError && (
+                  <p className={styles.audioOfflineNotice}>
+                    Áudio indisponível offline. Conecte-se à internet para
+                    ouvir.
+                  </p>
+                )}
               </section>
             )}
 
             {day.htmlPath ? (
-              <section
-                className={styles.htmlCard}
-                aria-label="Texto do devocional"
-              >
-                <iframe
-                  key={day.htmlPath}
-                  className={styles.iframe}
-                  title={`Devocional Dia ${day.day}`}
-                  src={resolveAssetPath(day.htmlPath)}
-                />
-              </section>
+              isHtmlOfflineUnavailable ? (
+                <section
+                  className={styles.offlineState}
+                  aria-label={`Dia ${day.day} indisponível offline`}
+                >
+                  <OfflineIllustration />
+                  <h3 className={styles.offlineTitle}>Você está offline</h3>
+                  <p className={styles.offlineDescription}>
+                    O devocional do Dia {day.day} ainda não está salvo no cache
+                    deste dispositivo. Conecte-se à internet para carregá-lo —
+                    depois disso, ele ficará disponível offline.
+                  </p>
+                  <button
+                    type="button"
+                    className={styles.retryButton}
+                    onClick={handleRetry}
+                  >
+                    Tentar novamente
+                  </button>
+                </section>
+              ) : (
+                <section
+                  className={styles.htmlCard}
+                  aria-label="Texto do devocional"
+                >
+                  <iframe
+                    key={`${day.htmlPath}-${retryCount}`}
+                    className={styles.iframe}
+                    title={`Devocional Dia ${day.day}`}
+                    src={resolveAssetPath(day.htmlPath)}
+                  />
+                </section>
+              )
             ) : (
               <section className={styles.emptyState}>
                 <h3 className={styles.emptyTitle}>

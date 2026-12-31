@@ -98,12 +98,72 @@
   line-height: 1.5;
 }
 
+.offlineState {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 20px 24px;
+  padding: 40px 24px;
+  text-align: center;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+}
+
+.offlineIllustration {
+  width: 148px;
+  height: 112px;
+  margin-bottom: 16px;
+}
+
+.offlineTitle {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.offlineDescription {
+  margin: 8px 0 20px;
+  max-width: 400px;
+  font-size: 0.9rem;
+  color: #475569;
+  line-height: 1.55;
+}
+
+.retryButton {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 10px;
+  background: #0f172a;
+  color: #ffffff;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.retryButton:hover {
+  background: #1e293b;
+}
+
+.audioOfflineNotice {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #b45309;
+  font-weight: 500;
+}
+
 @media (max-width: 768px) {
   .audioCard {
     padding: 10px 14px;
   }
 
-  .emptyState {
+  .emptyState,
+  .offlineState {
     margin: 12px;
     padding: 32px 16px;
   }
