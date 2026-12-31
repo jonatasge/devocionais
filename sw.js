@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gp-devocionais-v3'
+const CACHE_NAME = 'gp-devocionais-v4'
 const APP_SHELL = [
   './',
   './index.html',
@@ -63,16 +63,24 @@ self.addEventListener('fetch', (event) => {
   }
 
   event.respondWith(
-    caches.match(request).then(
-      (cached) =>
-        cached ||
-        fetch(request).then((response) => {
-          if (response.ok) {
-            const copy = response.clone()
-            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy))
-          }
-          return response
-        }),
+    caches.open(CACHE_NAME).then((cache) =>
+      cache.match(request).then((cached) => {
+        const networkFetch = fetch(request)
+          .then((response) => {
+            if (response.ok) {
+              cache.put(request, response.clone())
+            }
+            return response
+          })
+          .catch(() => cached)
+
+        if (cached) {
+          event.waitUntil(networkFetch)
+          return cached
+        }
+
+        return networkFetch
+      }),
     ),
   )
 })
