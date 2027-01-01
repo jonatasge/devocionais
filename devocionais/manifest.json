@@ -1,5 +1,5 @@
 {
-  "totalDays": 150,
+  "totalDays": 151,
   "days": [
     {
       "day": 1,
@@ -1050,6 +1050,13 @@
       "audioPath": "/devocionais/audio/dia-150.mp3",
       "htmlFileName": "dia-150.html",
       "audioFileName": "Dia- 150 Audio devocional .mp3.mpeg"
+    },
+    {
+      "day": 151,
+      "htmlPath": "/devocionais/html/dia-151.html",
+      "audioPath": "/devocionais/audio/dia-151.mp3",
+      "htmlFileName": "dia-151.html",
+      "audioFileName": "dia-151.mp3"
     }
   ]
 }
